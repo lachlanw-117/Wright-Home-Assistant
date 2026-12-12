@@ -12,11 +12,10 @@ Changes can affect everyday household behaviour.
   explicitly requests a change. Preserve unrelated working-tree modifications.
 - Validate changes with appropriate local, non-live checks. Show the diff,
   validation results and any limitations before proposing deployment.
-- The user explicitly approved connecting to Home Assistant for read-only API
-  checks and inspection of the black fan and its feedback sensors. Make live
-  connections deliberately within the user's authorised task, never merely
-  because access seems useful. This approval supersedes the earlier inspection
-  task's prohibition on connecting; it does not authorise live changes.
+- Task-specific approval for a named read-only Home Assistant check is scoped to
+  that task. Make live connections deliberately within the authorised scope,
+  never merely because access seems useful. Read-only approval never authorises
+  a live change.
 - Require the user's explicit approval before deployment, live device actions,
   reloads, restarts, pushing commits or merging. Approval for one action does
   not imply approval for the others.

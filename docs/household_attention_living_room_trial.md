@@ -1,10 +1,14 @@
 # Living-room light pairs — extension and wall-switch trial
 
-Status: **installed for trial; wall-switch acceptance pending**. The Pi runs
+> **Historical receipt.** This records the `3cc4573` trial on 14 November 2026.
+> “Current”, “pending” and “PR #11 remains open” statements below are historical
+> trial-time facts. PR #11 later merged; see [current state](current_state.md).
+
+Status at the recorded trial point: **installed for trial; wall-switch acceptance pending**. The Pi ran
 exact runtime commit `3cc457301a148a7f34b62ee47c9aed9e3768bcaa`. Lachlan explicitly
 approved pushing this revision, the six-file installation, fresh rollback copies,
 validation, one additional Core restart and setup of the six new display routes.
-PR #11 remains open; no merge is approved. This extension adds three independent
+At that trial point, PR #11 remained open and no merge was approved. This extension added three independent
 pair records without changing the room's lighting controls.
 
 ## Verified mapping and rules

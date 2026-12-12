@@ -1,7 +1,8 @@
 # Arlec / Tuya Black Fan dashboard
 
-The Our Home V2 dashboard adds six speed buttons, a swing toggle and off after Dad's
-Desk. It reuses the existing Tuya scene actions; the layout uses native button cards.
+The Our Home V2 dashboard places six speed buttons, a swing toggle and off
+directly after the living-room blinds and before Christmas Tree/Laundry. It
+reuses the existing Tuya scene actions; the layout uses native button cards.
 The six feedback binary sensors are defined in `templates.yaml`; do not create
 duplicate UI helpers.
 

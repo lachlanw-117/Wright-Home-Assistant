@@ -1,7 +1,9 @@
 # Household diagnostic monitoring — draft implementation plan
 
-Status: draft for review, 14 November 2026. This is a separate change after the
-conditional-phone trial; no diagnostic adapter or additional alert is installed.
+Status: unimplemented draft, originally prepared 14 November 2026 and retained
+as design-evolution material. No diagnostic adapter or additional alert is
+installed. Consult [current state](current_state.md#repository-state) for source
+counts and branch boundaries; this proposal is active in neither state.
 
 ## Outcome
 
@@ -151,7 +153,7 @@ into one existing occurrence and accidentally losing later alerts.
 
 Reuse Dashboard, TV, Lachlan home/away, Nic home/away and expiring pauses. Proposed
 new-source defaults are dashboard on, TV and phones off during observation;
-existing 24-source preferences remain intact. After quiet observation, approve
+existing source preferences remain intact. After quiet observation, approve
 recipient/category opt-ins. Conditional routing uses the existing 15-minute
 presence policy. A shared diagnostic parent groups known related evidence to
 avoid duplicate software pushes, while retaining individual device symptoms.
@@ -170,8 +172,9 @@ capability of this plan.
 
 Implement in small reviewable stages: native service sensors first; Repairs and
 integration health next; software errors next; one outcome check last. Each stage
-gets its own manifest and exact feature-branch trial approval. Keep PR #11's
-current live acceptance separate from these future diagnostic changes.
+gets its own manifest and exact feature-branch trial approval. Keep the merged
+PR #11 receipt separate from these future diagnostic changes; its merge/current
+status is owned by [current state](current_state.md).
 
 Local tests use pure reducers and captured schema shapes with private data
 removed: initial snapshot/event races, duplicate and reordered events, missing

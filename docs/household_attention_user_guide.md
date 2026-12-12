@@ -1,35 +1,27 @@
 # Household attention — user guide
 
-**Status: the Pi runs `2e5ef98` over the 24-source, six-switch household
-attention trial. The earlier migration preserved all 48 recipient choices and
-was not rerun; background presence and broader companion TV behaviour await
-acceptance. The Christmas-tree and party-stop dashboard tiles are visibly live.**
+## Current scope
 
-The [current receipt](household_attention_presence_trial.md) records the
-installation, hashes, restart and preserving migration. Lachlan
-confirmed a real phone notification and reported the separately updated TV
-consumer working. Other physical/visual acceptance remains explicit.
-[PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) stays open.
+Read [current state](current_state.md) before treating a source count, runtime
+hash or installed preference as current. Historical hashes and acceptance
+details are retained in the [receipts](household_attention_index.md#historical-installation-evidence).
 
-The installed trial removes the three blind availability rows and restores conditional
-phone routing. Existing phone choices stay unchanged during setup: enabled
+The accepted baseline removes the three blind availability rows and uses
+conditional phone routing. Existing phone choices stay unchanged during setup: enabled
 becomes both home and away on; disabled becomes both off. **No alert becomes
-home-only automatically.** See the [current trial](household_attention_presence_trial.md)
-and [exact coverage catalogue](household_attention_coverage.md).
+home-only automatically.** See the generated
+[coverage catalogue](household_attention_coverage.md).
 
 ## What it watches
 
-One shared inbox keeps faults, washing and maintenance separate. The installed trial
-has 24 sources, including fridge visibility, Dyson, grouped lights, black fan,
-plugs, FingerBot, WAN, washer availability, kiosk Wi-Fi, completed washing,
-washer cleaning, backup failures and grouped updates.
+One shared inbox keeps faults, chores and maintenance separate. The generated
+[coverage catalogue](household_attention_coverage.md) is the exact reference
+for watched conditions, entities, routes and delays.
 
-Light sets watch their physical members: one unavailable bulb creates one item;
-every member must be valid to clear it. An ordinary off state is healthy.
-Kitchen lights are four bulbs plus the separate entrance; the physical switch
-split still needs acceptance. Fridge visibility loss is not proof cooling stopped.
-Unknown data indicates incomplete coverage and does not clear an existing fault.
-Blind availability is excluded; blind firmware remains in grouped Updates.
+For how grouped entities, unknown values and source recovery are interpreted,
+see [architecture](household_attention_architecture.md#lifecycle). The
+catalogue's [grouping and limits](household_attention_coverage.md#grouping-and-limits)
+cover device-specific exclusions.
 
 ## Finding your way around
 
@@ -63,16 +55,16 @@ current always/off choices, including washing; it does not select conditional
 delivery for you. Before setup finishes the card says setup pending and current
 phone delivery remains active. The old plain phone helpers are retained but hidden.
 
-Dashboard and TV switches re-filter existing items immediately. Phone decisions
-happen once per occurrence. Enabling a route, arriving home or ending a pause
-does not replay an already-consumed notice. Before its waiting period expires,
-the settings and presence in effect at eligibility determine delivery; they are
-checked again just before sending.
+Dashboard and TV switches re-filter existing items immediately. Phone selection
+follows the [lifecycle rules](household_attention_architecture.md#lifecycle);
+changing a route, arriving home or ending a pause does not replay a consumed
+notice.
 
 ## How home and away are determined
 
 Phone presence shows **home**, **away** or **unknown**, with an explanation and
-location/Wi-Fi report ages. Reports must be no older than **15 minutes**:
+location/Wi-Fi report ages. The exact freshness and interpretation rules live in
+the [presence section](household_attention_architecture.md#lifecycle).
 
 - A fresh GPS home-zone report means home; a fresh GPS report outside home means away.
 - Matching fresh phone and stationary-kiosk Wi-Fi reports can also confirm home.
@@ -89,12 +81,10 @@ to TV/phones. These statuses describe reported evidence, not guaranteed location
 
 ## Timing and clearing
 
-Capture in the inbox is immediate when HA reports the condition. Phone timing is
-separate: **fridge visibility loss and completed washing have no configured
-delay**; other configured availability, cleaning and backup-failure notices use
-**15 minutes**. Grouped updates start with phones off. All existing phone choices
-are preserved; consult the catalogue for the fresh-install profile rather than
-assuming it describes your current switches.
+Capture in the inbox is immediate when HA reports a condition. Exact source
+delays and fresh-install routes are owned by the generated
+[coverage catalogue](household_attention_coverage.md). Restored route choices
+can differ from that profile.
 
 There are no automatic repeats, escalation or recovery pushes. A genuine new
 failure after recovery gets a new occurrence. Pausing or changing destinations
@@ -103,8 +93,10 @@ automatic backup later than the failure clears the backup item; starting a
 backup does not. Invalid washer counts are not zero; unknown update components
 remain coverage gaps rather than being treated as up to date.
 
-Kiosk Connection Type is enabled and has reported Wi-Fi. Reports older than 15
-minutes are uncertain; an old Wi-Fi value cannot prove a powered-off phone is alive.
+Kiosk Connection Type was verified during the historical trial and has reported
+Wi-Fi. Treat that as evidence from that receipt, not a guarantee of today's
+enabled state. Reports older than 15 minutes are uncertain; an old Wi-Fi value
+cannot prove a powered-off phone is alive.
 
 ## Pausing a device
 
@@ -114,7 +106,8 @@ tracking the issue. Destination switches are preserved. An existing item can
 reappear on dashboard/TV when the pause expires, but a skipped phone decision is
 not replayed. Set the date/time into the past to end a pause early.
 
-The date picker follows your HA profile's date format; Lachlan has set day/month/year.
+The date picker follows your HA profile's date format; a historical trial
+recorded day/month/year.
 The pause does not affect the independent laundry lighting or operate a device.
 
 ## Washing and the TV
@@ -122,9 +115,9 @@ The pause does not affect the independent laundry lighting or operate a device.
 Completed washing is a one-shot event, not a chore that persists until someone
 acknowledges it. Once selected notify calls are accepted, it resolves; unavailable
 routes are suppressed and an unconfirmed dispatch times out after five minutes.
-HA accepting a notify call is distinct from a handset receiving or reading it.
-Recent events display for 15 minutes from the actual completion event, without
-creating a later arrival reminder or replaying old completion timestamps.
+The event and notification limits are defined in
+[architecture](household_attention_architecture.md#lifecycle); they are not
+proof that a phone received or displayed the notice.
 
 The existing red laundry-light flash at 20% remains independent. To mute new
 washing phone delivery, leave shared routing enabled and turn that person's
@@ -135,15 +128,21 @@ The TV switch filters HA's v1 feed for the separate Bravia app. The existing
 descriptive notification title remains compatible; this repository does not
 deploy or force a screen change on the television.
 
+## Dishwasher observation
+
+Use the [dishwasher observation period](current_state.md#dishwasher-observation-period)
+for current scope and acceptance. Use the generated
+[coverage catalogue](household_attention_coverage.md) for the exact entities
+and routes.
+
 ## Limits and acceptance
 
-This candidate does not add a generic software-error handler, credential/Repairs
+The system does not include a generic software-error handler, credential/Repairs
 adapter, overdue-backup detector, battery alarms or independent HA/Pi outage
-monitor. Diagnostic recommendations and implementation boundaries are in the
-[current trial](household_attention_presence_trial.md).
+monitor. Diagnostic recommendations are separate in the
+[draft plan](household_attention_diagnostics_plan.md).
 
 Local tests exercise production reducers and migration/dispatch templates without
-an HA instance, fake devices or notification environment. HA loading, preference
-restoration, normal background departures/arrivals and actual conditional handset
-delivery still need the separately approved exact-commit Pi trial. Keep the PR
-open through acceptance; merging requires separate approval.
+an HA instance, fake devices or notification environment. Historical loading and deployment evidence is indexed under
+[current state](current_state.md#earlier-accepted-work). Local checks do not
+replace the [dishwasher acceptance gates](current_state.md#dishwasher-observation-period).

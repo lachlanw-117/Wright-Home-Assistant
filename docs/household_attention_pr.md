@@ -1,4 +1,8 @@
-# Shared household inbox with grouped devices and editable delivery
+# Historical PR description: shared household inbox
+
+> **Historical PR support document.** PR #11 is merged. The candidate revisions,
+> source counts and instructions below preserve the review record and should not
+> be read as a current deployment request. See [current state](current_state.md).
 
 Device faults, washing and maintenance previously had separate delivery paths.
 This change adds a native HA inbox with independent occurrences, recovery,
@@ -72,7 +76,8 @@ been installed. Historical trial receipts remain preserved.
 
 ## Trial and approval
 
-Keep [PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) open.
+At the recorded review point, [PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11)
+was kept open for acceptance. It subsequently merged.
 The approved exact-commit installation and preserving migration are complete.
 Continue normal household observation and record acceptance; any additional
 deployment, restart, physical action or merge needs its applicable approval.

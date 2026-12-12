@@ -43,7 +43,8 @@ Repository defaults and historical results do not establish current live state.
 
 ## Remaining comparisons
 
-The UI-managed Our Home and Fridge dashboards and full live script definitions
-still need reviewed exports. Compare only named non-secret files; authentication,
+Our Home V2 is tracked as `dashboards/our_home_v2.yaml`. The separate UI-managed
+Fridge dashboard and full live script definitions still need reviewed exports.
+Compare only named non-secret files; authentication,
 integration credentials, runtime databases and backups do not belong in Git.
 Do not copy the whole `.storage` directory to make a configuration backup public.

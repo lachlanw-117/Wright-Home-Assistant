@@ -8,6 +8,18 @@ and deployment procedure rather than keeping another copy of that code.
 The TV owns screensaver entry and dismissal. No HA automation or timer is needed
 to launch it, and no TV-control service is required for the host.
 
+## Accepted LAN security boundary
+
+The Bravia TV-to-host feed uses a dedicated randomly generated bearer key over
+HTTP on the trusted household LAN. The owner accepted this risk on 12 December
+2026. Another device with access to that LAN could potentially observe the feed
+traffic, but the TV does not receive a Home Assistant or Supervisor token and
+the feed cannot control Home Assistant.
+
+Port 8099 must remain LAN-only and must not be exposed to the Internet. HTTPS
+is preferred where practical. Rotate the feed key if LAN exposure or key
+compromise is suspected.
+
 ## Current status — 14 November 2026
 
 Phase 2 and the weather/playback refinement were merged on 8 November 2026.
@@ -18,6 +30,8 @@ recovery testing remains outstanding. Phase 2 merged in Bravia
 merged in Bravia [PR #4](https://github.com/lachlanw-117/Bravia-Ambient-Display/pull/4)
 and HA [PR #7](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/7).
 This is repository and recorded trial evidence, not a fresh live-system check.
+See [current state](current_state.md) for the boundary between this repository,
+the local dishwasher WIP and live Home Assistant.
 
 The dated implementation and trial sections below are historical records.
 Pending-approval statements describe their intermediate point in the trial and
@@ -35,22 +49,22 @@ remains private; those links require access. Publishing is a separate decision.
 
 Phase 0 is repository documentation only. Phase 1 BOM work was subsequently
 authorised, trial-deployed and merged as recorded below. The design B photo layout
-and weather/playback refinement are also merged. The native HA notice foundation,
-TV interactions, phone migration and additional attention sources remain later
-phases requiring their own authorisation. Design C
+and weather/playback refinement are also merged. The native HA Household Attention notice foundation is now in accepted `main`.
+The dishwasher extension is a separate WIP observation branch. TV-side notice
+work, additional interaction design and diagnostic sources still require their
+own authorisation. Design C
 aircraft work requires a separate implementation plan. No automatic progression,
 live change, device cleanup, commit, push or merge is implied by accepting the
 roadmap. Keep household entity/routing definitions here and reusable source in
 Bravia.
 
-Future notice categories, destination switches, pauses and private inbox belong
-in HA. Definitions and logic belong in Git; restored helper values are everyday
-runtime preferences, so changing a routing switch does not create a source edit
-to reconcile later. These helpers and sources have not been implemented. Initial
-sources will be washing, backups and one aggregated update count, in capture-only
-mode. Existing washing phone notifications and the laundry-light action stay in
-place until individually reviewed migration. Repairs, persistent notifications
-and selected device-health rules follow later, without raw log/state forwarding.
+Household notice categories, destination switches, pauses and the private inbox
+belong in HA. Definitions and logic belong in Git; restored helper values are
+everyday runtime preferences, so changing a routing switch does not create a
+source edit to reconcile later. The accepted baseline already includes washing,
+backup, update and curated device rules. Historical migration details remain
+below; current dishwasher candidate scope is documented separately in
+[current state](current_state.md#dishwasher-observation-period).
 
 ## BOM source inspection - 8 November 2026
 
@@ -121,7 +135,8 @@ The user approved the trial and selected **feature branch -> PR/local checks ->
 approved trial deployment -> relevant device acceptance -> documented closeout ->
 merge approval -> main** as the ongoing workflow. Both AGENTS files and development
 workflows now carry that gate. Documentation-only work needs review/local checks,
-not a device deployment. PRs remain open while acceptance is incomplete.
+not a device deployment. At that historical checkpoint the PRs remained open
+while acceptance was incomplete; the recorded merge status is stated above.
 
 Pre-trial checks found no package drift: the installed host matched source
 `3fbb12727382c538e43fdef125de39687d20bc07`. The actual TV APK was pulled privately;
@@ -242,8 +257,8 @@ on each screensaver/Preview session; no shuffle or resume change was requested.
 No household configuration, host, photo-library or cache changes are part of this
 phase. Detailed source/artifact identities, private recovery inventory and measured
 trial evidence remain in the companion implementation record. No private photos
-or testing artifacts are published here. Keep both PRs open until acceptance,
-then request separate merge approval.
+or testing artifacts are published here. At that trial checkpoint the two PRs
+stayed open until acceptance; they were subsequently merged as recorded above.
 
 ## Recovery scenario for later notice work - 8 November 2026
 
@@ -513,7 +528,8 @@ credentials. Full outage/long-run recovery remains outside this acceptance scope
 The household approved the named Bravia photo-host update/rebuild/restart and TV
 APK trial from Bravia PR #5 head
 `29b3784f255ee7d29500a03c3166bae05248342d`. Exact-head CI passed before deployment.
-The source remains on the open feature PR, not main. Bravia owns implementation,
+At the trial point, the source remained on the open feature PR, not `main`;
+Bravia PR #5 later merged. Bravia owns implementation,
 comparison preview and synthetic tests; no HA configuration or duplicated source
 is introduced here.
 
@@ -548,7 +564,9 @@ change, provider switch, credential change, launcher installation or debloating
 occurred. App-only rollback can leave the additive feed in place; any host rollback
 must preserve the private cache/backup and use the previous package with approval.
 
-Keep PR #5 open until relevant acceptance/closeout and separate merge approval.
+At the recorded trial point, PR #5 stayed open until acceptance and separate
+merge approval. Bravia #5 and companion HA #8 subsequently merged as recorded
+below.
 See Bravia HOME_STYLE_REVIEW.md and the private artifact inventory before a future
 device action. The user separately approved committing/pushing the closeout notes
 in both repositories and opening the companion documentation PR. No merge is

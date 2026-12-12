@@ -6,29 +6,22 @@ Home Assistant restores the preferences people change day to day.
 
 ## Start here
 
+- [Current state](current_state.md): authoritative source, WIP, PR and live-state boundaries.
 - [User guide](household_attention_user_guide.md): everyday controls, timing and pauses.
-- [Coverage catalogue](household_attention_coverage.md): all 24 source rules and exact physical mappings.
-- [Implementation](household_attention.md): lifecycle, interfaces, tradeoffs and limitations.
-- [Conditional-routing trial](household_attention_presence_trial.md): installed `5fe488c`, `b0dcb8c` wording and `2e5ef98` reconciled-control receipts.
-- [Grouped-device trial](household_attention_grouped_trial.md): historical `e2f0bbc` receipt and remaining physical acceptance.
-- [Merged PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11): accepted and merged after the live receipt.
+- [Coverage catalogue](household_attention_coverage.md): generated physical
+  mappings; 24 on accepted `main`, 30 on the dishwasher observation branch.
+- [Architecture](household_attention_architecture.md): current lifecycle,
+  adapters, interfaces and boundaries.
+- [Historical implementation narrative](household_attention.md): retained
+  design decisions and earlier trial assumptions.
+- [Development workflow](local_development_workflow.md): branch, review,
+  deployment and acceptance rules.
 
 ## Current status
 
-The Pi is running `2e5ef98da4b81a42917359c6093b527c7a6cc9bb` over the
-`b0dcb8c` wording trial, with the reconciled USB-C kiosk power path,
-Christmas-tree control and party/update fixes. Hashes, HA validation and the
-approved restart passed. The earlier migration and all 48 phone choices remain
-in force; no migration or preference reset was run.
-Background presence, visual acceptance and the companion TV update message
-await acceptance.
-The [diagnostic monitoring plan](household_attention_diagnostics_plan.md) is a
-separate draft; no diagnostic adapters are installed. The new
-layout and physical grouping still need acceptance. Kiosk Connection Type was
-subsequently observed enabled
-and reporting Wi-Fi. Lachlan confirmed a successful real phone test and reported
-the separately updated TV consumer working on 14 November 2026. This does not
-establish every source's physical acceptance or the TV's exact installed revision.
+Use [current state](current_state.md) for repository, PR, live and WIP status.
+Trial documents below preserve hashes, decisions, failures, rollback evidence
+and limitations from their own dates.
 
 ## Architecture
 
@@ -45,11 +38,9 @@ flowchart LR
     Notify --> Receipt[HA accepted receipt]
 ```
 
-HA accepting a notify action is distinct from the phone receiving it. Short
-dashboard names are separate from descriptive notification titles. Grouped
-lights watch the physical members because an aggregate can hide a failed bulb.
-Unknown observations are coverage gaps; they are not proof of physical failure.
-Detection does not operate devices or introduce repair actions.
+For lifecycle, routing and evidence semantics, use the
+[architecture page](household_attention_architecture.md). The source-specific
+entity and timing reference is the generated [coverage catalogue](household_attention_coverage.md).
 
 ## Boundary with Bravia
 
@@ -84,8 +75,12 @@ Existing third-party attribution remains in the repository's LICENSE and NOTICE.
 
 ## Historical installation evidence
 
+These are receipts, not present-day deployment manifests:
+
 - [Initial nine-source installation](household_attention_trial.md), `6b36c4a`.
 - [Living-room pair extension](household_attention_living_room_trial.md), `3cc4573`.
+- [Grouped-device extension](household_attention_grouped_trial.md), `e2f0bbc`.
+- [Conditional-routing and later reconciled controls](household_attention_presence_trial.md), `5fe488c`, `b0dcb8c` and `2e5ef98`.
 - [Original accepted handoff](household_attention_accepted_handoff.txt), superseded where later decisions are recorded.
 
 Historical installation counts and preferences describe those trial moments.
@@ -93,7 +88,6 @@ They are not declarations of today's UI values.
 
 ## Screenshots
 
-Capture Dashboard, Inbox and Delivery controls after the new layout is installed
-and visually accepted. Review images for phone identifiers, SSID/BSSID, private
-messages, tokens and unrelated household data before committing. No screenshot
-is supplied yet: the installed layout has not been visually accepted.
+Capture Dashboard, Inbox and Delivery controls only for a reviewed, privacy-safe
+acceptance change. Review images for phone identifiers, network data, private
+messages, tokens and unrelated household data before committing.

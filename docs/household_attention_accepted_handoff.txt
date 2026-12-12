@@ -1,3 +1,8 @@
+HISTORICAL PLANNING HANDOFF — retained verbatim below.
+This document describes the 14 November 2026 starting point, before PR #11
+merged. Its branch, open-PR and not-yet-implemented statements are not current.
+Use docs/current_state.md for present repository, live and WIP boundaries.
+
 Home Assistant fault-state analysis
 14 November 2026 · Repository analysis and proposed implementation scope
 Current build workflow — confirmed by Lachlan: develop on feature/household-attention-handler, run appropriate local repository checks, then trial the reviewed change on the existing Pi after he backs it up. No isolated HA installation, Linux test host, fake devices or simulated-notification environment. Keep the PR open through the real Pi trial and refine before merging. This supersedes the earlier lab/prototype recommendation.

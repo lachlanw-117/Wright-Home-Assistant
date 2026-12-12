@@ -1,5 +1,10 @@
 # Conditional phone delivery and blind removal
 
+> **Historical deployment receipt.** This page preserves the `5fe488c`,
+> `b0dcb8c` and `2e5ef98` deployments. Its final procedure is retained for
+> rollback/repeatability and is not a current instruction to keep PR #11 open.
+> Use [current state](current_state.md) for the present repository and WIP state.
+
 Status: runtime `2e5ef98da4b81a42917359c6093b527c7a6cc9bb` is installed and
 merged through PR #11. It reconciles the actual Pi kiosk/Christmas-tree
 assignment, adds the direct Party Mode stop tile and filters skipped updates.
@@ -217,7 +222,8 @@ Git: `.tools/household_attention_presence_trial.zip`,
    with Nic's permission changed. Confirm conditional delivery, unknown suppression,
    both-on bypass and no arrival backlog using normal household events. Do not
    force outages or send diagnostic pushes without separate approval.
-10. Record actual acceptance before requesting merge approval. Keep the PR open.
+10. Record actual acceptance before requesting merge approval. “Keep the PR
+    open” was the rule at this historical trial point; PR #11 later merged.
 
 For rollback, restore only affected saved files and validate before an approved
 restart. Preserve subsequent unrelated changes and the home/away preferences.

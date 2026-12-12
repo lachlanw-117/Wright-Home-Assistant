@@ -6,6 +6,10 @@ This is the version-controlled portion of the Home Assistant setup running in ou
 
 It brings together Zigbee, Matter, Thread and Wi-Fi devices across lighting, temperature control, blinds, appliances and network recovery.
 
+Start with [Documentation](docs/index.md) and the authoritative
+[current state](docs/current_state.md). That page distinguishes accepted `main`,
+the local dishwasher branch, open/merged PRs and the live installation.
+
 The basic approach is:
 
 - Physical controls for most things
@@ -28,6 +32,7 @@ The current environment includes, whatever is on special, specifically:
 - Tuya Zigbee blind motors
 - Dyson heating and air purification
 - LG washer-dryer
+- LG dishwasher on the current observation branch; live acceptance is still pending
 - Local network and internet status monitoring
 
 Zigbee devices are managed locally through ZHA. Matter, Thread and Wi-Fi integrations are used where they make sense.
@@ -63,28 +68,10 @@ This means the physical interaction can stay simple even when the devices behind
 
 ## Household attention
 
-Device faults, washing and maintenance share one inbox with editable dashboard,
-TV and phone delivery. Cards use device names; the explanation sits underneath.
-Physical bulb sets are monitored together without letting an available group
-entity hide a failed member. Unknown observations remain visible as coverage gaps.
-
-The Pi is running runtime `2e5ef98` over the `b0dcb8c` trial: 24 sources and six
-destination switches, with skipped updates filtered, USB-C kiosk charging,
-Christmas-tree control and a direct Party Mode stop tile. The approved five-file
-install passed hashes, HA validation and one Core restart. The earlier migration
-of all 48 recipient choices remains in force; it was not re-run and preferences
-were not reset.
-Conditional delivery is opt-in, with a 15-minute freshness limit; background
-phone reporting, visual acceptance and the companion TV update behaviour remain
-open. See the
-[conditional-routing trial](docs/household_attention_presence_trial.md).
-Lachlan confirmed a real phone push test and reported the companion TV working.
-[PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) is merged;
-the exact live receipt is in the
-[conditional-routing trial](docs/household_attention_presence_trial.md).
-See the [attention documentation](docs/household_attention_index.md),
-[coverage catalogue](docs/household_attention_coverage.md) and
-[current trial receipt](docs/household_attention_presence_trial.md).
+Device faults, chores and maintenance use one shared inbox with editable
+dashboard, TV and phone delivery. See the [user guide](docs/household_attention_user_guide.md)
+for everyday behaviour and the [current state](docs/current_state.md) for the
+accepted, live and work-in-progress boundaries.
 
 ## Lighting
 
@@ -164,13 +151,12 @@ shared routing off restores that legacy path; it is not an all-notifications mut
 
 ## Dishwasher monitoring
 
-Dishwasher status and remaining-time information appear on Our Home V2. Household
-Attention captures completed-cycle, offline, refill, cleaning and error events
-using the verified LG ThinQ entities. A completed cycle creates a persistent
-"ready to unload" item until the dishwasher door subsequently opens.
-
-Dishwasher completion has no lighting action. Existing washing-machine laundry
-lighting remains unchanged.
+The dishwasher WIP adds an Our Home V2 status tile and Household Attention
+sources. Its exact live scope, behaviour and remaining acceptance gates are
+documented in the
+[dishwasher observation period](docs/current_state.md#dishwasher-observation-period);
+the generated [coverage catalogue](docs/household_attention_coverage.md) owns
+the entity, route and delay inventory.
 
 ## Internet recovery
 
@@ -211,6 +197,7 @@ It provides access to:
 - Heating and air conditioning
 - Dyson modes
 - Washing-machine status
+- Dishwasher status on the observation branch
 - Laundry lighting
 
 Common actions are available directly from the dashboard. Tapping the main part of a card opens the normal Home Assistant controls when more detail is needed. It could be prettier but it is extremely functional.
@@ -218,6 +205,9 @@ Common actions are available directly from the dashboard. Tapping the main part 
 ![Wright Home Assistant dashboard - Everything off](Images/dashboard_all_off.jpg)
 
 ![Wright Home Assistant dashboard - Somethings on](Images/dashboard_some_on.jpg)
+
+These images are illustrative historical captures and may not match the current
+card order or observation-branch additions.
 
 
 ## Repository structure
@@ -238,15 +228,14 @@ installation, updates and rollback.
 | `scripts.yaml` | Reusable lighting and appliance-control logic |
 | `scenes.yaml` | Home Assistant scene definitions |
 | `dashboards/` | YAML-managed Home Assistant dashboards |
-| `attention/`, `packages/`, `custom_templates/` | Feature-branch household attention rules, restored controls and inbox; [trial status and runbook](docs/household_attention.md) |
+| `attention/`, `packages/`, `custom_templates/` | Household Attention rules, restored controls and inbox; [current-state and design index](docs/household_attention_index.md) |
 | `custom_zha_quirks/` | Custom Zigbee device support |
 | `blueprints/` | Home Assistant automation, script and template blueprints |
 | `.gitignore` | Exclusions for secrets, runtime state, databases, logs and backups |
 
-The household attention feature is **installed for trial; acceptance is incomplete**. Read the
-[user guide](docs/household_attention_user_guide.md) for behaviour, starting rules
-and controls, or the [as-built document](docs/household_attention.md) for the
-implementation, verified mappings and remaining trial checks.
+Household Attention usage is described in the
+[user guide](docs/household_attention_user_guide.md), with revision/live status
+separated in [current state](docs/current_state.md).
 
 ## Reusing anything from here
 

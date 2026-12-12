@@ -8,14 +8,11 @@ Manual UI edits need to come back into Git, and repository changes need an
 explicit deployment. Neither side automatically proves what is on the other.
 [AGENTS.md](../AGENTS.md) contains the working rules.
 
-Distinguish configuration edits from ordinary runtime preferences. For the planned
-Bravia notice controls, Git will own helper definitions and routing logic, while
-the restored helper values will be changed in HA. Toggling a destination will not
-require a Git edit or later source reconciliation. The feature-branch
-[household attention implementation](household_attention.md) defines these
-controls; deployment and live acceptance remain separate. Installed trial `5fe488c`
-uses home/away controls. Its [guarded migration](household_attention_presence_trial.md)
-preserved all current always/off choices; conditional delivery remains opt-in.
+Distinguish configuration edits from ordinary runtime preferences. Git owns
+Household Attention helper definitions and routing logic, while restored helper
+values are everyday HA preferences. Toggling a destination does not require a
+Git edit or later source reconciliation. Read [current state](current_state.md)
+before a deployment; historical receipts are evidence, not a live manifest.
 See also the [companion host notes](bravia_ambient_host.md).
 
 ## Make and review changes
@@ -67,7 +64,10 @@ household configuration and deployment records stay here. Link related PRs when
 both repositories change. Software milestone tags/releases belong in Bravia;
 HA deployment notes identify the exact source revision actually installed.
 
-### Branch audit - 8 November 2026
+### Historical branch audit - 8 November 2026
+
+This subsection explains why old branches and archives should not be reused.
+It is not a list of active development paths.
 
 `feature/codex-ha-setup` is incorporated through PR #3, and
 `feature/ha-automation-reliability` points at the existing reviewed baseline.

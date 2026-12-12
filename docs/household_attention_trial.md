@@ -1,6 +1,11 @@
-# Household attention feature-branch trial record
+# Household attention initial trial record
 
-Status: **installed for trial; acceptance incomplete; not merged**.
+> **Historical receipt.** This is the original `6b36c4a` trial record. Its
+> open-PR and pending-acceptance statements describe 14 November 2026. PR #11
+> subsequently merged. Use [current state](current_state.md) for today's
+> repository, live and WIP boundaries.
+
+Status at the recorded trial point: **installed for trial; acceptance incomplete; not merged**.
 On 14 November 2026 Lachlan accepted the guide, confirmed his Pi backup complete,
 then explicitly approved the branch push/PR and the described trial of `6b36c4a`,
 including one Core restart, kiosk sensor enablement and starting preferences/

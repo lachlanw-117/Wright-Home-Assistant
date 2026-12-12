@@ -1,7 +1,11 @@
 # Grouped-device extension: review and trial
 
-Status: **installed for trial; physical and visual acceptance remain open**.
-PR #11 remains open. The Pi now runs exact runtime
+> **Historical receipt.** This records the `e2f0bbc` review and installation.
+> Its open-PR and pending-acceptance language is limited to that trial point.
+> PR #11 later merged; see [current state](current_state.md).
+
+Status at the recorded trial point: **installed for trial; physical and visual acceptance remain open**.
+At that trial point, PR #11 remained open and the Pi ran exact runtime
 `e2f0bbc7adebcfca6a993c36f4ac038f355328d6`, replacing recorded `3cc4573`.
 
 Installed runtime commit: `e2f0bbc7adebcfca6a993c36f4ac038f355328d6`.

@@ -1,4 +1,10 @@
-# Household attention — as built and trial status
+# Household attention — historical implementation narrative
+
+> **Historical/design document.** This file preserves the implementation
+> narrative and earlier trial decisions. Statements such as “current”, “open”
+> and “pending” below are dated snapshots unless confirmed by
+> [current state](current_state.md). PR #11 is merged; accepted `main` has 24
+> sources, while the local dishwasher branch has 30.
 
 The current installed trial `2e5ef98` adds the reconciled live kiosk/Christmas
 tree mapping, direct party stop and skipped-update handling over `b0dcb8c`. The
@@ -29,16 +35,17 @@ Lachlan confirmed the real phone test and reported the updated TV consumer worki
 Other lifecycle/visual checks remain pending rather than inferred from that report.
 See the [trial record](household_attention_trial.md) for hashes, times and evidence.
 
-Branch: `feature/household-attention-handler`, based on
+At the relevant trial point, the branch was `feature/household-attention-handler`, based on
 `9b6513203ac89764d8669aaaf998b1878e2199ba`. The supplied
 [accepted handoff](household_attention_accepted_handoff.txt) is a historical
 requirements record. The decisions below supersede its earlier proposals.
-The reviewed branch head `1c2c022` includes runtime commit `e2f0bbc`, and
-[PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) is open.
+The reviewed branch head `1c2c022` included runtime commit `e2f0bbc`, and
+[PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) was open
+at that point. It was later merged; this paragraph is retained as trial history.
 The later approved grouped trial installed exact runtime `e2f0bbc`. All ten
 hashes match, and all 98 prior preferences, 12 pauses and 12 compared record
 summaries survived. Only the 30 new display controls were enabled; new phones
-remain off. See its trial receipt for evidence. No merge has occurred.
+remained off. At that trial point no merge had occurred; PR #11 later merged.
 
 ## Installed living-room extension — wall-switch acceptance pending
 

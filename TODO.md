@@ -3,10 +3,10 @@
 This is a working household configuration, with a few things still worth improving.
 Checked items are completed as described; unchecked items remain planned work.
 
-The charging, washer-reminder and hidden-label fixes were deployed on
-7 November 2026 after configuration validation and an approved automation reload.
-Their source changes are on `feature/ha-automation-reliability`.
-See [reliability notes](docs/automation_reliability.md) for decisions and checks.
+The charging, washer-reminder and hidden-label fixes were accepted into `main`
+after their 7 November 2026 deployment. Their evidence remains in
+[reliability notes](docs/automation_reliability.md); the former feature branch
+is not a current development path.
 
 ## Automation reliability
 
@@ -38,8 +38,8 @@ See [reliability notes](docs/automation_reliability.md) for decisions and checks
   Validation and limitations are recorded in the [technical notes](docs/arlec_black_fan_dashboard_notes.md).
 - [ ] Compare full live script definitions with `scripts.yaml`; matching
   inventory counts alone do not establish matching behaviour.
-- [ ] Export and review the UI-managed Our Home and Fridge dashboards. Decide which
-  should be maintained as YAML and which should have documented exports.
+- [ ] Reconcile and document the remaining UI-managed Fridge dashboard. Our Home V2
+  is maintained as [dashboards/our_home_v2.yaml](dashboards/our_home_v2.yaml).
 - [x] Document the source of the eight Tuya fan scenes. The live entity registry
   identifies all eight as `tuya` integration entities. They should not be
   duplicated in `scenes.yaml`. See [configuration dependencies](docs/configuration_dependencies.md).
@@ -48,6 +48,9 @@ See [reliability notes](docs/automation_reliability.md) for decisions and checks
   The two lighting-time helpers have been recorded; the wider inventory remains open.
 - [ ] Compare remaining non-secret configuration before claiming the whole
   installation is in sync.
+- [ ] Complete the live checks listed in
+  [dishwasher observation period](docs/current_state.md#dishwasher-observation-period),
+  then decide separately whether the candidate is ready to merge.
 
 ## Completing a fix
 
