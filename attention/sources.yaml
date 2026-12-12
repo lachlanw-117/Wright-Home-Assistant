@@ -4,7 +4,7 @@
 # Dad's desk plug and its firmware entity are deliberately absent from all lists.
 - key: fridge_unavailable
   display_name: Fridge
-  title: HA cannot reach the fridge through one or more channels
+  title: A fridge connection is offline
   category: appliances
   kind: fault
   severity: important
@@ -17,7 +17,7 @@
   delivery_delay_seconds: 0
 - key: dyson_unavailable
   display_name: Dyson
-  title: HA cannot reach the Dyson Purifier Hot+Cool De-NOx
+  title: Dyson is offline
   category: devices
   kind: fault
   severity: warning
@@ -27,7 +27,7 @@
   delivery_delay_seconds: 900
 - key: living_room_tv_lights_unavailable
   display_name: TV lights
-  title: HA cannot reach one or both living-room TV lights
+  title: TV lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -44,7 +44,7 @@
   delivery_delay_seconds: 900
 - key: living_room_dining_lights_unavailable
   display_name: Dining-table lights
-  title: HA cannot reach one or both dining-table lights
+  title: Dining-table lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -56,7 +56,7 @@
   delivery_delay_seconds: 900
 - key: living_room_hoop_lights_unavailable
   display_name: Basketball-hoop lights
-  title: HA cannot reach one or both basketball-hoop lights
+  title: Basketball-hoop lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -68,7 +68,7 @@
   delivery_delay_seconds: 900
 - key: internet_disconnected
   display_name: Internet
-  title: Router reports WAN disconnected or HA cannot read WAN status
+  title: Internet connection is offline or its status is unavailable
   category: connectivity
   kind: fault
   severity: warning
@@ -79,7 +79,7 @@
   delivery_delay_seconds: 900
 - key: washer_unavailable
   display_name: Washing machine
-  title: HA cannot reach the washer
+  title: Washing machine is offline
   category: appliances
   kind: fault
   severity: warning
@@ -141,7 +141,7 @@
   delivery_delay_seconds: 900
 - key: upgrades_available
   display_name: Updates
-  title: Upgrades are available
+  title: Updates are available
   category: maintenance
   kind: attention
   severity: info
@@ -194,7 +194,7 @@
 # The kitchen 4+1 wall-switch split still requires physical acceptance.
 - key: kitchen_lights_unavailable
   display_name: Kitchen lights
-  title: HA cannot reach one or more kitchen lights
+  title: Kitchen lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -210,7 +210,7 @@
   delivery_delay_seconds: 900
 - key: kitchen_entrance_unavailable
   display_name: Kitchen entrance
-  title: HA cannot reach the kitchen entrance
+  title: Kitchen entrance light is offline
   category: lighting
   kind: fault
   severity: warning
@@ -223,7 +223,7 @@
   delivery_delay_seconds: 900
 - key: ensuite_lights_unavailable
   display_name: Ensuite lights
-  title: HA cannot reach one or more ensuite lights
+  title: Ensuite lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -238,7 +238,7 @@
   delivery_delay_seconds: 900
 - key: bathroom_lights_unavailable
   display_name: Bathroom lights
-  title: HA cannot reach one or more bathroom lights
+  title: Bathroom lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -252,7 +252,7 @@
   delivery_delay_seconds: 900
 - key: main_bedroom_lights_unavailable
   display_name: Main-bedroom lights
-  title: HA cannot reach one or more main-bedroom lights
+  title: Main-bedroom lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -266,7 +266,7 @@
   delivery_delay_seconds: 900
 - key: kids_bedroom_lights_unavailable
   display_name: Kids’ bedroom lights
-  title: HA cannot reach one or more kids’ bedroom lights
+  title: Kids’ bedroom lights are offline
   category: lighting
   kind: fault
   severity: warning
@@ -280,7 +280,7 @@
   delivery_delay_seconds: 900
 - key: laundry_light_unavailable
   display_name: Laundry light
-  title: HA cannot reach the laundry light
+  title: Laundry light is offline
   category: lighting
   kind: fault
   severity: warning
@@ -293,7 +293,7 @@
   delivery_delay_seconds: 900
 - key: black_fan_unavailable
   display_name: Black fan
-  title: HA cannot reach the black fan
+  title: Black fan is offline
   category: devices
   kind: fault
   severity: warning
@@ -306,7 +306,7 @@
   delivery_delay_seconds: 900
 - key: kids_tv_plug_unavailable
   display_name: Kids’ TV plug
-  title: HA cannot reach the kids’ TV plug
+  title: Kids’ TV plug is offline
   category: devices
   kind: fault
   severity: warning
@@ -319,7 +319,7 @@
   delivery_delay_seconds: 900
 - key: internet_plug_unavailable
   display_name: Internet plug
-  title: HA cannot reach the internet plug
+  title: Internet plug is offline
   category: devices
   kind: fault
   severity: warning
@@ -332,7 +332,7 @@
   delivery_delay_seconds: 900
 - key: kiosk_charger_unavailable
   display_name: Kiosk charger
-  title: HA cannot reach the kiosk charger
+  title: Kiosk charger is offline
   category: devices
   kind: fault
   severity: warning
@@ -345,7 +345,7 @@
   delivery_delay_seconds: 900
 - key: air_conditioner_fingerbot_unavailable
   display_name: Air-conditioner FingerBot
-  title: HA cannot reach the air-conditioner FingerBot
+  title: Air-conditioner FingerBot is offline
   category: devices
   kind: fault
   severity: warning

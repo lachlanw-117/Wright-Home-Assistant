@@ -784,8 +784,42 @@ class ConfigurationTests(unittest.TestCase):
                 self.assertIn('Faults', rendered)
                 self.assertIn('Maintenance', rendered)
                 self.assertIn(source['title'], rendered)
-                if modern:
+                if modern and view['path'] == 'inbox':
                     self.assertIn('TV lights', rendered)
+
+    def test_dashboard_and_tv_wording_with_incomplete_updates(self):
+        light = BY_KEY['kids_bedroom_lights_unavailable']
+        updates = BY_KEY['upgrades_available']
+        values = {entity: 'off' for entity in updates['entities']}
+        values.update({entity: 'unavailable' for entity in light['entities']})
+        values[updates['entities'][0]] = 'on'
+        values[updates['entities'][1]] = 'unknown'
+        for source in [light, updates]:
+            for destination in ['dashboard', 'tv']:
+                values[f"input_boolean.attention_{source['key']}_{destination}"] = 'on'
+        f = functions(values)
+        records = f.reconcile([light, updates], {}, AT)
+        dashboard_items = f.visible(records, 'dashboard', AT)
+        tv_items = f.visible(records, 'tv', AT)
+        self.assertEqual([item['title'] for item in tv_items],
+                         ['Kids’ bedroom lights are offline', 'Updates are available'])
+        self.assertEqual(tv_items[1]['quality'], 'unknown')
+        dashboard = yaml.safe_load((ROOT / 'dashboards/household_attention.yaml').read_text(encoding='utf8'))
+        env = SandboxedEnvironment(undefined=StrictUndefined)
+        env.globals['state_attr'] = lambda entity, attr: dashboard_items if attr == 'items' else 'incomplete'
+        rendered = env.from_string(dashboard['views'][0]['cards'][0]['content']).render()
+        self.assertIn('Kids’ bedroom lights are offline', rendered)
+        self.assertIn('1 known update available; some update statuses are unknown', rendered)
+        self.assertNotIn('(fault, valid)', rendered)
+        self.assertNotIn(light['entities'][0], rendered)
+        # A retained last-confirmed update is not counted as currently known on.
+        values[updates['entities'][0]] = 'unknown'
+        records = functions(values).reconcile([light, updates], records, AT + 60)
+        self.assertTrue(records[updates['key']]['details'])
+        dashboard_items = functions(values).visible(records, 'dashboard', AT + 60)
+        rendered = env.from_string(dashboard['views'][0]['cards'][0]['content']).render()
+        self.assertIn('Update status is uncertain', rendered)
+        self.assertNotIn('1 known update', rendered)
 
     def test_all_new_availability_sets_handle_partial_failure_and_uncertain_recovery(self):
         for source in SOURCES:

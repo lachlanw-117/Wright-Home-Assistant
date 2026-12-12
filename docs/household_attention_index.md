@@ -48,6 +48,33 @@ lights watch the physical members because an aggregate can hide a failed bulb.
 Unknown observations are coverage gaps; they are not proof of physical failure.
 Detection does not operate devices or introduce repair actions.
 
+## Boundary with Bravia
+
+This repository owns household source mappings and observation, attention
+records and their lifecycle, destination preferences and pauses, phone delivery,
+the HA dashboard and inbox, and the filtered TV sensor. It also owns household
+configuration and the records of HA trial installations and acceptance. A new
+household condition or a change to routing normally belongs here.
+
+The [Bravia Ambient Display repository](https://github.com/lachlanw-117/Bravia-Ambient-Display)
+owns the host's read-only HA adapter and sanitised notice endpoint, validation,
+caching and freshness presentation, and the Android screensaver's layout,
+accessibility and lifecycle. Bravia does not decide when a household fault has
+recovered or maintain a separate household inbox. Its host may use HA evidence
+to produce a grouped update count; raw evidence and phone routing are not sent
+to the TV. HA's expiry remains authoritative for events, including offline.
+
+The interface is `sensor.household_attention_tv`, with schema version 1 and
+destination-filtered items. Bravia translates it into its authenticated,
+read-only `/notices` feed. The companion
+[notice contract](https://github.com/lachlanw-117/Bravia-Ambient-Display/blob/main/HOUSEHOLD_ALERTS.md#read-only-contract-and-freshness)
+defines that feed and its freshness behaviour. Changes to either side of this
+interface need coordinated review, synthetic producer and consumer checks,
+compatible rollout and linked changes in both repositories when applicable.
+Record the exact installed revisions and acceptance separately; repository state
+alone does not establish what is live. Runtime deployments, restarts, pushes and
+merges each require the separately applicable approval and trial process.
+
 This is AI-assisted household configuration. The local checks exercise production
 functions, but do not replace HA validation or real household observations.
 Existing third-party attribution remains in the repository's LICENSE and NOTICE.

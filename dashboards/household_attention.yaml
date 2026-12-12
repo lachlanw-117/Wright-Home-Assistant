@@ -12,7 +12,13 @@ views:
       {% for category, category_items in items | selectattr('kind', 'eq', kind) | groupby('category') %}
       ### {{ category | title }}
       {% for item in category_items %}
-      - **{{ item.get('display_name', item.title) }}** — {{ item.title }} ({{ item.kind }}, {{ item.quality }})
+      {% if item.key == 'upgrades_available' %}
+      {% set count = item.evidence | selectattr('state', 'eq', 'on') | list | count %}
+      {% if count %}- {{ count }} known update{{ '' if count == 1 else 's' }} available{% if item.quality != 'valid' %}; some update statuses are unknown{% endif %}.
+      {% else %}- Update status is uncertain; some statuses are unknown.
+      {% endif %}
+      {% else %}- {{ item.title }}.
+      {% endif %}
       {% endfor %}
       {% else %}None.{% endfor %}
       {% endfor %}
@@ -79,7 +85,7 @@ views:
     cards:
     - type: markdown
       title: Fridge
-      content: HA cannot reach the fridge through one or more channels
+      content: A fridge connection is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -101,7 +107,7 @@ views:
     cards:
     - type: markdown
       title: Washing machine
-      content: HA cannot reach the washer
+      content: Washing machine is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -173,7 +179,7 @@ views:
     cards:
     - type: markdown
       title: Internet
-      content: Router reports WAN disconnected or HA cannot read WAN status
+      content: Internet connection is offline or its status is unavailable
     - type: entities
       show_header_toggle: false
       entities:
@@ -219,7 +225,7 @@ views:
     cards:
     - type: markdown
       title: Dyson
-      content: HA cannot reach the Dyson Purifier Hot+Cool De-NOx
+      content: Dyson is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -241,7 +247,7 @@ views:
     cards:
     - type: markdown
       title: Black fan
-      content: HA cannot reach the black fan
+      content: Black fan is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -263,7 +269,7 @@ views:
     cards:
     - type: markdown
       title: Kids’ TV plug
-      content: HA cannot reach the kids’ TV plug
+      content: Kids’ TV plug is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -285,7 +291,7 @@ views:
     cards:
     - type: markdown
       title: Internet plug
-      content: HA cannot reach the internet plug
+      content: Internet plug is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -307,7 +313,7 @@ views:
     cards:
     - type: markdown
       title: Kiosk charger
-      content: HA cannot reach the kiosk charger
+      content: Kiosk charger is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -329,7 +335,7 @@ views:
     cards:
     - type: markdown
       title: Air-conditioner FingerBot
-      content: HA cannot reach the air-conditioner FingerBot
+      content: Air-conditioner FingerBot is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -353,7 +359,7 @@ views:
     cards:
     - type: markdown
       title: TV lights
-      content: HA cannot reach one or both living-room TV lights
+      content: TV lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -375,7 +381,7 @@ views:
     cards:
     - type: markdown
       title: Dining-table lights
-      content: HA cannot reach one or both dining-table lights
+      content: Dining-table lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -397,7 +403,7 @@ views:
     cards:
     - type: markdown
       title: Basketball-hoop lights
-      content: HA cannot reach one or both basketball-hoop lights
+      content: Basketball-hoop lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -419,7 +425,7 @@ views:
     cards:
     - type: markdown
       title: Kitchen lights
-      content: HA cannot reach one or more kitchen lights
+      content: Kitchen lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -441,7 +447,7 @@ views:
     cards:
     - type: markdown
       title: Kitchen entrance
-      content: HA cannot reach the kitchen entrance
+      content: Kitchen entrance light is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -463,7 +469,7 @@ views:
     cards:
     - type: markdown
       title: Ensuite lights
-      content: HA cannot reach one or more ensuite lights
+      content: Ensuite lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -485,7 +491,7 @@ views:
     cards:
     - type: markdown
       title: Bathroom lights
-      content: HA cannot reach one or more bathroom lights
+      content: Bathroom lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -507,7 +513,7 @@ views:
     cards:
     - type: markdown
       title: Main-bedroom lights
-      content: HA cannot reach one or more main-bedroom lights
+      content: Main-bedroom lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -529,7 +535,7 @@ views:
     cards:
     - type: markdown
       title: Kids’ bedroom lights
-      content: HA cannot reach one or more kids’ bedroom lights
+      content: Kids’ bedroom lights are offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -551,7 +557,7 @@ views:
     cards:
     - type: markdown
       title: Laundry light
-      content: HA cannot reach the laundry light
+      content: Laundry light is offline
     - type: entities
       show_header_toggle: false
       entities:
@@ -597,7 +603,7 @@ views:
     cards:
     - type: markdown
       title: Updates
-      content: Upgrades are available
+      content: Updates are available
     - type: entities
       show_header_toggle: false
       entities:

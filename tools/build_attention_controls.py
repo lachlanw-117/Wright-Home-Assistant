@@ -133,7 +133,13 @@ Recent event: **{{ item.get('display_name', item.title) }}** - {{ item.title }} 
 {% for category, category_items in items | selectattr('kind', 'eq', kind) | groupby('category') %}
 ### {{ category | title }}
 {% for item in category_items %}
-- **{{ item.get('display_name', item.title) }}** — {{ item.title }} ({{ item.kind }}, {{ item.quality }})
+{% if item.key == 'upgrades_available' %}
+{% set count = item.evidence | selectattr('state', 'eq', 'on') | list | count %}
+{% if count %}- {{ count }} known update{{ '' if count == 1 else 's' }} available{% if item.quality != 'valid' %}; some update statuses are unknown{% endif %}.
+{% else %}- Update status is uncertain; some statuses are unknown.
+{% endif %}
+{% else %}- {{ item.title }}.
+{% endif %}
 {% endfor %}
 {% else %}None.{% endfor %}
 {% endfor %}
