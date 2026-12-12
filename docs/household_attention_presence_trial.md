@@ -1,11 +1,42 @@
 # Conditional phone delivery and blind removal
 
-Status: runtime `b0dcb8cdfb3fb0e05e01cee7143d73456dcd5f89` is installed for the
-wording trial. It changes only the source wording and dashboard presentation
-over installed `5fe488c`. The user approved this exact-commit installation and
-one Core restart. PR #11 remains open; merge is not approved. The previous
-`e2f0bbc` receipt is preserved in
+Status: runtime `2e5ef98da4b81a42917359c6093b527c7a6cc9bb` is installed and
+merged through PR #11. It reconciles the actual Pi kiosk/Christmas-tree
+assignment, adds the direct Party Mode stop tile and filters skipped updates.
+The user approved this exact-commit installation and one Core restart. The
+previous `e2f0bbc` receipt is preserved in
 [the grouped-device trial](household_attention_grouped_trial.md).
+
+## Reconciled controls receipt — 12 December 2026 AEDT
+
+- Before installation, the live `/config` worktree at `03044bb` was compared
+  with the current feature branch. All live YAML/Jinja files except the kiosk
+  charging automation matched the repository candidate; the Pi automation had
+  already been changed manually to control `light.living_room_usb_plug_c`.
+- Registry and stored-state inspection confirmed the physical reassignment:
+  the old `switch.living_room_kiosk_phone_charger` controls the Christmas tree,
+  while USB C powers the kiosk. USB A is unused, and the kiosk reported 79% and
+  `Charging`. The live-only Bureau of Meteorology custom component was left
+  untouched.
+- Fresh rollback copies and hashes for five candidate files were saved in
+  `/share/household-attention-trials/20261212T1458-2e5ef98/rollback/`. The
+  separately verified payload contains `automations.yaml`,
+  `attention/sources.yaml`, `attention/watched_entities.yaml`,
+  `custom_templates/household_attention.jinja` and
+  `dashboards/our_home_v2.yaml`.
+- The five installed hashes matched the exact `2e5ef98` files. `ha core check`
+  passed before and after the approved restart on HA 2026.12.2, and all hashes
+  remained unchanged.
+- The dashboard visibly exposed `Christmas Tree Off` and `Stop Party`.
+  `binary_sensor.party_mode_active` was `off`. The kiosk battery remained at
+  79% and charging through USB C; the Christmas-tree plug remained off.
+- The household attention store was `ready`; the pending ApexCharts update was
+  still reported, demonstrating that an unskipped newer update remains visible.
+  No update was skipped or installed during this trial, and no device was
+  toggled by the acceptance check. Local tests cover skip, install and later
+  version lifecycle transitions.
+- CI completed successfully, PR #11 merged to `main` as `5006fe0`, and the two
+  obsolete draft PR branches were removed.
 
 ## Wording-trial receipt — 12 December 2026 AEDT
 

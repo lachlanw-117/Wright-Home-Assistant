@@ -9,17 +9,17 @@ Home Assistant restores the preferences people change day to day.
 - [User guide](household_attention_user_guide.md): everyday controls, timing and pauses.
 - [Coverage catalogue](household_attention_coverage.md): all 24 source rules and exact physical mappings.
 - [Implementation](household_attention.md): lifecycle, interfaces, tradeoffs and limitations.
-- [Conditional-routing trial](household_attention_presence_trial.md): installed `5fe488c` receipt plus the `b0dcb8c` wording trial.
+- [Conditional-routing trial](household_attention_presence_trial.md): installed `5fe488c`, `b0dcb8c` wording and `2e5ef98` reconciled-control receipts.
 - [Grouped-device trial](household_attention_grouped_trial.md): historical `e2f0bbc` receipt and remaining physical acceptance.
-- [Open PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11): review remains open through the trial.
+- [Merged PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11): accepted and merged after the live receipt.
 
 ## Current status
 
-The Pi is trialling `b0dcb8cdfb3fb0e05e01cee7143d73456dcd5f89`, a two-file
-wording-only delta over `5fe488c`, with 24 sources, six switches per card and
-opt-in home/away routing. Blind availability is removed. Hashes, HA validation
-and the one approved wording-trial restart passed. The earlier migration and all
-48 phone choices remain in force; no migration or preference reset was run.
+The Pi is running `2e5ef98da4b81a42917359c6093b527c7a6cc9bb` over the
+`b0dcb8c` wording trial, with the reconciled USB-C kiosk power path,
+Christmas-tree control and party/update fixes. Hashes, HA validation and the
+approved restart passed. The earlier migration and all 48 phone choices remain
+in force; no migration or preference reset was run.
 Background presence, visual acceptance and the companion TV update message
 await acceptance.
 The [diagnostic monitoring plan](household_attention_diagnostics_plan.md) is a

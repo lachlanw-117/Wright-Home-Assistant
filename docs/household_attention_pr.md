@@ -25,7 +25,7 @@ show status, reason and ages without network identifiers or coordinates.
 
 ## Validation and limits
 
-48 local tests pass, including grouped failure/recovery, route combinations,
+53 local tests pass, including grouped failure/recovery, route combinations,
 fresh/stale/conflicting evidence, startup restoration, migration preservation,
 dispatch-time changes, deduplication and no arrival backlog. YAML parsing of 19
 repository files, generated-file consistency and diff checks pass. No isolated
@@ -43,6 +43,12 @@ summaries were unchanged; the phone-send timestamp did not advance. The served
 dashboard has 24 cards with six switches each and no blind cards. HA retains
 15 inactive registry placeholders for removed blind helpers; cleanup is pending.
 Rollback evidence is in `/share/household-attention-trials/20261114T1129-5fe488c/`.
+
+The reconciled `2e5ef98` candidate was then installed from five exact payload
+files after a fresh rollback snapshot. Configuration validation passed before
+and after one approved Core restart; installed hashes, USB-C kiosk charging and
+the ready household attention store were verified. Our Home V2 exposed both
+`Christmas Tree Off` and `Stop Party`, with no acceptance device action required.
 
 On 12 December 2026, the wording-only runtime
 `b0dcb8cdfb3fb0e05e01cee7143d73456dcd5f89` was installed over that baseline.

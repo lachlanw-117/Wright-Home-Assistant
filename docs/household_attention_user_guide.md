@@ -1,9 +1,9 @@
 # Household attention — user guide
 
-**Status: the Pi runs the 24-source, six-switch `b0dcb8c` wording trial over
-`5fe488c`. The earlier migration preserved all 48 recipient choices and was not
-rerun; background presence, visual acceptance and companion TV behaviour await
-acceptance.**
+**Status: the Pi runs `2e5ef98` over the 24-source, six-switch household
+attention trial. The earlier migration preserved all 48 recipient choices and
+was not rerun; background presence and broader companion TV behaviour await
+acceptance. The Christmas-tree and party-stop dashboard tiles are visibly live.**
 
 The [current receipt](household_attention_presence_trial.md) records the
 installation, hashes, restart and preserving migration. Lachlan
