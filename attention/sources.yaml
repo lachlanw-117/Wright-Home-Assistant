@@ -87,6 +87,16 @@
   starting_destinations: [dashboard, tv, lachlan_phone]
   entities: [sensor.washer_current_status]
   delivery_delay_seconds: 900
+- key: dishwasher_unavailable
+  display_name: Dishwasher
+  title: Dishwasher status is unavailable
+  category: appliances
+  kind: fault
+  severity: warning
+  adapter: availability
+  starting_destinations: [dashboard, tv, lachlan_phone]
+  entities: [sensor.dishwasher_current_status]
+  delivery_delay_seconds: 900
 - key: kiosk_wifi
   display_name: Kiosk phone
   title: Kiosk phone reports it is off Wi-Fi
@@ -114,6 +124,79 @@
   resolve_after_delivery: true
   display_seconds: 900
   max_event_age_seconds: 900
+  dispatch_timeout_seconds: 300
+  delivery_delay_seconds: 0
+- key: dishwasher_finished
+  display_name: Dishwasher
+  title: Dishwasher finished
+  category: chores
+  kind: event
+  severity: info
+  adapter: event
+  starting_destinations: [dashboard, tv, lachlan_phone, nic_phone]
+  entities: [event.dishwasher_notification]
+  event_type: cleaning_is_complete
+  resolve_after_delivery: true
+  display_seconds: 900
+  max_event_age_seconds: 900
+  dispatch_timeout_seconds: 300
+  delivery_delay_seconds: 0
+- key: dishwasher_ready_to_unload
+  display_name: Dishwasher
+  title: Dishwasher is ready to unload
+  category: chores
+  kind: attention
+  severity: info
+  adapter: binary
+  starting_destinations: [dashboard, tv]
+  entities: [binary_sensor.dishwasher_ready_to_unload]
+  active_states: ['on']
+  healthy_states: ['off']
+  delivery_delay_seconds: 0
+- key: dishwasher_rinse_aid
+  display_name: Dishwasher
+  title: Dishwasher rinse aid needs refilling
+  category: maintenance
+  kind: attention
+  severity: info
+  adapter: binary
+  starting_destinations: [dashboard, tv, lachlan_phone]
+  entities: [binary_sensor.dishwasher_rinse_refill_needed]
+  active_states: ['on']
+  healthy_states: ['off']
+  delivery_delay_seconds: 900
+- key: dishwasher_cleaning
+  display_name: Dishwasher
+  title: Dishwasher needs a cleaning cycle
+  category: maintenance
+  kind: attention
+  severity: info
+  adapter: binary
+  starting_destinations: [dashboard, tv, lachlan_phone]
+  entities: [binary_sensor.dishwasher_machine_clean_reminder]
+  active_states: ['on']
+  healthy_states: ['off']
+  delivery_delay_seconds: 900
+- key: dishwasher_error
+  display_name: Dishwasher
+  title: Dishwasher reported an error
+  category: appliances
+  kind: event
+  severity: important
+  adapter: event
+  starting_destinations: [dashboard, tv, lachlan_phone, nic_phone]
+  entities: [event.dishwasher_error]
+  event_types:
+    - motor_error
+    - heater_circuit_error
+    - temperature_sensor_error
+    - water_leakage_error
+    - water_drain_error
+    - water_supply_error
+    - bubble_error
+  resolve_after_delivery: true
+  display_seconds: 3600
+  max_event_age_seconds: 3600
   dispatch_timeout_seconds: 300
   delivery_delay_seconds: 0
 - key: washer_cleaning

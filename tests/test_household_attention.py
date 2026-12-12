@@ -251,7 +251,7 @@ class PresenceMigrationTests(unittest.TestCase):
         result = env.from_string(template).render()
         return ast.literal_eval(result.strip()) if isinstance(result, str) else result
 
-    def test_exact_copy_keeps_all_48_recipient_choices_and_survives_missing_presence(self):
+    def test_exact_copy_keeps_all_recipient_choices_and_survives_missing_presence(self):
         sequence = self.script()
         variables = next(step['variables'] for step in sequence if 'enabled' in step.get('variables', {}))
         conditions = [step['value_template'] for step in sequence if step.get('condition') == 'template']
@@ -268,7 +268,7 @@ class PresenceMigrationTests(unittest.TestCase):
         self.assertTrue(self.render(conditions[0], values))
         enabled = self.render(variables['enabled'], values)
         disabled = self.render(variables['disabled'], values)
-        self.assertEqual(len(enabled)+len(disabled), 96)
+        self.assertEqual(len(enabled)+len(disabled), len(SOURCES) * 4)
         self.assertFalse(set(enabled) & set(disabled))
         for entity in enabled:
             values[entity] = 'on'
@@ -359,6 +359,52 @@ class LifecycleTests(unittest.TestCase):
             source = BY_KEY[key]
             f = functions({source['entities'][0]: 'off'})
             self.assertEqual(f.observe(source, {}, AT)['observation'], expected)
+
+    def test_dishwasher_binary_reminders_activate_clear_and_preserve_unknown(self):
+        for key in ['dishwasher_ready_to_unload', 'dishwasher_rinse_aid',
+                    'dishwasher_cleaning']:
+            source = BY_KEY[key]
+            entity = source['entities'][0]
+            with self.subTest(source=key):
+                active = functions({entity: 'on'}).reconcile([source], {}, AT)[key]
+                self.assertTrue(active['active'])
+                uncertain = functions({entity: 'unknown'}).reconcile(
+                    [source], {key: active}, AT + 60)[key]
+                self.assertTrue(uncertain['active'])
+                self.assertEqual(uncertain['quality'], 'unknown')
+                cleared = functions({entity: 'off'}).reconcile(
+                    [source], {key: uncertain}, AT + 120)[key]
+                self.assertFalse(cleared['active'])
+
+    def test_dishwasher_completion_and_error_event_types(self):
+        for key, valid_types, invalid_type in [
+            ('dishwasher_finished', ['cleaning_is_complete'], 'rinse_is_not_enough'),
+            ('dishwasher_error', ['water_leakage_error', 'bubble_error'], 'cleaning_is_complete'),
+        ]:
+            source = BY_KEY[key]
+            entity = source['entities'][0]
+            for event_type in valid_types:
+                with self.subTest(source=key, event_type=event_type):
+                    values = {entity: EVENT}
+                    attrs = {entity: {'event_type': event_type}}
+                    observation = functions(values, attrs).observe(source, {}, AT)
+                    self.assertEqual(observation['observation'], 'bad')
+                    self.assertEqual(observation['identity'], EVENT)
+            observation = functions(
+                {entity: EVENT}, {entity: {'event_type': invalid_type}}).observe(source, {}, AT)
+            self.assertEqual(observation['observation'], 'unknown')
+            self.assertEqual(observation['identity'], '')
+
+    def test_dishwasher_availability_treats_off_as_healthy_and_unknown_as_uncertain(self):
+        source = BY_KEY['dishwasher_unavailable']
+        entity = source['entities'][0]
+        healthy = functions({entity: 'Off'}).observe(source, {}, AT)
+        uncertain = functions({entity: 'unknown'}).observe(source, {}, AT)
+        unavailable = functions({entity: 'unavailable'}).observe(source, {}, AT)
+        self.assertEqual(healthy['observation'], 'good')
+        self.assertEqual((uncertain['observation'], uncertain['quality']),
+                         ('unknown', 'unknown'))
+        self.assertEqual(unavailable['observation'], 'bad')
 
     def test_living_room_pairs_detect_member_loss_and_require_complete_recovery(self):
         for name, member_prefix in [('tv', 'tv'), ('dining', 'dining_table'),
@@ -664,6 +710,52 @@ class RoutingTests(unittest.TestCase):
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_dishwasher_dashboard_order_and_ready_to_unload_transition(self):
+        dashboard = yaml.safe_load(
+            (ROOT / 'dashboards/our_home_v2.yaml').read_text(encoding='utf8'))
+        cards = dashboard['views'][0]['sections'][0]['cards']
+
+        def entity(card):
+            if card['type'] == 'horizontal-stack':
+                return card['cards'][0]['entity']
+            return card.get('entity')
+
+        self.assertEqual([entity(card) for card in cards[:13]], [
+            'light.bathroom_lights',
+            'light.ensuite_lights',
+            'light.kitchen_lights',
+            'light.living_room_living_room_lights',
+            'light.living_room_dining_table_light',
+            'light.living_room_tv_light',
+            'light.living_room_basketball_hoop_light',
+            'cover.living_room_living_room_blinds',
+            'binary_sensor.black_fan_speed_1_active',
+            'switch.living_room_kiosk_phone_charger',
+            'light.laundry_led_strip',
+            'sensor.washer_remaining_text',
+            'sensor.dishwasher_dashboard_status',
+        ])
+
+        templates = yaml.safe_load((ROOT / 'templates.yaml').read_text(encoding='utf8'))
+        template = templates[0]['binary_sensor'][0]['state']
+        env = NativeEnvironment()
+        env.filters['replace'] = lambda value, old, new: value.replace(old, new)
+        current = types.SimpleNamespace(state='off')
+
+        def render(entity_id, old, new, event_type='cleaning_is_complete'):
+            trigger = types.SimpleNamespace(
+                entity_id=entity_id,
+                from_state=types.SimpleNamespace(state=old),
+                to_state=types.SimpleNamespace(
+                    state=new, attributes={'event_type': event_type}))
+            env.globals['trigger'] = trigger
+            env.globals['this'] = current
+            return env.from_string(template).render().strip()
+
+        self.assertEqual(render('event.dishwasher_notification', '', EVENT), 'on')
+        self.assertEqual(render('event.dishwasher_notification', '', EVENT, 'salt_refill_is_needed'), 'off')
+        self.assertEqual(render('binary_sensor.dishwasher_door', 'off', 'on'), 'off')
+
     def test_health_uses_only_fault_sources_and_coverage_is_separate(self):
         package = yaml.load((ROOT / 'packages/household_attention.yaml').read_text(encoding='utf8'),
                             Loader=yaml.BaseLoader)
@@ -710,7 +802,7 @@ class ConfigurationTests(unittest.TestCase):
                 entity = row['entity'] if isinstance(row, dict) else row
                 self.assertFalse(entity.endswith('_phone'))
         stacks = [card for card in dashboard['views'][2]['cards'] if card['type'] == 'vertical-stack']
-        self.assertEqual(len(stacks), 24)
+        self.assertEqual(len(stacks), 30)
         for stack in stacks:
             rows = stack['cards'][1]['entities']
             self.assertEqual(len(rows), 7)
@@ -747,7 +839,7 @@ class ConfigurationTests(unittest.TestCase):
         for name, expected in module.outputs().items():
             self.assertEqual((ROOT / name).read_text(encoding='utf8'), expected)
         controls = yaml.safe_load((ROOT / 'attention/delivery_controls.yaml').read_text(encoding='utf8'))
-        self.assertEqual(len(controls), 196)
+        self.assertEqual(len(controls), 4 + len(SOURCES) * 8)
         for source in SOURCES:
             key = source['key']
             for suffix in ['dashboard', 'tv', 'lachlan_phone', 'nic_phone']:
@@ -775,7 +867,7 @@ class ConfigurationTests(unittest.TestCase):
             'kiosk_charger': ['light.living_room_usb_plug_c'],
             'air_conditioner_fingerbot': ['switch.split_system_finger_bot'],
         }
-        self.assertEqual(len(SOURCES), 24)
+        self.assertEqual(len(SOURCES), 30)
         for prefix, entities in expected.items():
             source = BY_KEY[prefix + '_unavailable']
             self.assertEqual(source['entities'], entities)
@@ -908,7 +1000,7 @@ class ConfigurationTests(unittest.TestCase):
                     'tv_blind_unavailable': dict(original, key='tv_blind_unavailable'),
                     'middle_blind_unavailable': dict(original, key='middle_blind_unavailable')}
         records = f.reconcile(SOURCES, previous, AT + 60)
-        self.assertEqual(len(records), 24)
+        self.assertEqual(len(records), len(SOURCES))
         self.assertFalse(any('blind' in key for key in records))
         self.assertEqual(records[source['key']]['occurrence_id'], original['occurrence_id'])
         self.assertEqual(records[source['key']]['first_detected'], AT)

@@ -125,6 +125,50 @@ views:
         name: Nic phone when away
       - entity: input_datetime.attention_washer_unavailable_pause_until
         name: Pause all routes until
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher status is unavailable
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_unavailable_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_unavailable_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_unavailable_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_unavailable_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_unavailable_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_unavailable_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_unavailable_pause_until
+        name: Pause all routes until
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher reported an error
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_error_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_error_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_error_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_error_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_error_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_error_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_error_pause_until
+        name: Pause all routes until
   - type: markdown
     content: '## Backups'
   - type: vertical-stack
@@ -172,6 +216,50 @@ views:
       - entity: input_boolean.attention_washing_finished_nic_away
         name: Nic phone when away
       - entity: input_datetime.attention_washing_finished_pause_until
+        name: Pause all routes until
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher finished
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_finished_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_finished_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_finished_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_finished_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_finished_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_finished_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_finished_pause_until
+        name: Pause all routes until
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher is ready to unload
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_ready_to_unload_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_ready_to_unload_pause_until
         name: Pause all routes until
   - type: markdown
     content: '## Connectivity'
@@ -577,6 +665,50 @@ views:
         name: Pause all routes until
   - type: markdown
     content: '## Maintenance'
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher rinse aid needs refilling
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_rinse_aid_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_rinse_aid_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_rinse_aid_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_rinse_aid_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_rinse_aid_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_rinse_aid_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_rinse_aid_pause_until
+        name: Pause all routes until
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      title: Dishwasher
+      content: Dishwasher needs a cleaning cycle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_boolean.attention_dishwasher_cleaning_dashboard
+        name: HA dashboard
+      - entity: input_boolean.attention_dishwasher_cleaning_tv
+        name: TV screensaver
+      - entity: input_boolean.attention_dishwasher_cleaning_lachlan_home
+        name: Lachlan phone when home
+      - entity: input_boolean.attention_dishwasher_cleaning_lachlan_away
+        name: Lachlan phone when away
+      - entity: input_boolean.attention_dishwasher_cleaning_nic_home
+        name: Nic phone when home
+      - entity: input_boolean.attention_dishwasher_cleaning_nic_away
+        name: Nic phone when away
+      - entity: input_datetime.attention_dishwasher_cleaning_pause_until
+        name: Pause all routes until
   - type: vertical-stack
     cards:
     - type: markdown

@@ -31,12 +31,36 @@ attention_washer_unavailable_pause_until:
   name: Washing machine pause until
   has_date: true
   has_time: true
+attention_dishwasher_unavailable_pause_until:
+  name: Dishwasher pause until
+  has_date: true
+  has_time: true
 attention_kiosk_wifi_pause_until:
   name: Kiosk phone pause until
   has_date: true
   has_time: true
 attention_washing_finished_pause_until:
   name: Washing machine pause until
+  has_date: true
+  has_time: true
+attention_dishwasher_finished_pause_until:
+  name: Dishwasher pause until
+  has_date: true
+  has_time: true
+attention_dishwasher_ready_to_unload_pause_until:
+  name: Dishwasher pause until
+  has_date: true
+  has_time: true
+attention_dishwasher_rinse_aid_pause_until:
+  name: Dishwasher pause until
+  has_date: true
+  has_time: true
+attention_dishwasher_cleaning_pause_until:
+  name: Dishwasher pause until
+  has_date: true
+  has_time: true
+attention_dishwasher_error_pause_until:
+  name: Dishwasher pause until
   has_date: true
   has_time: true
 attention_washer_cleaning_pause_until:

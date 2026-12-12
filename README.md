@@ -162,6 +162,16 @@ When a cycle finishes:
 The original phone actions remain behind the shared-routing handover. Turning
 shared routing off restores that legacy path; it is not an all-notifications mute.
 
+## Dishwasher monitoring
+
+Dishwasher status and remaining-time information appear on Our Home V2. Household
+Attention captures completed-cycle, offline, refill, cleaning and error events
+using the verified LG ThinQ entities. A completed cycle creates a persistent
+"ready to unload" item until the dishwasher door subsequently opens.
+
+Dishwasher completion has no lighting action. Existing washing-machine laundry
+lighting remains unchanged.
+
 ## Internet recovery
 
 Home Assistant monitors the external internet connection.

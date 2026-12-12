@@ -1,5 +1,67 @@
 # Derived Dyson modes for dashboard state feedback.
 # These report the device's actual state, including changes made outside Home Assistant.
+- triggers:
+    - trigger: state
+      entity_id:
+        - event.dishwasher_notification
+        - binary_sensor.dishwasher_door
+  binary_sensor:
+    - name: Dishwasher Ready To Unload
+      unique_id: dishwasher_ready_to_unload
+      availability: >
+        {{ states('event.dishwasher_notification') not in ['unknown', 'unavailable']
+           and states('binary_sensor.dishwasher_door') in ['on', 'off'] }}
+      state: >
+        {% set notification = trigger.entity_id == 'event.dishwasher_notification'
+           and trigger.to_state is not none
+           and trigger.to_state.attributes.get('event_type') == 'cleaning_is_complete' %}
+        {% set door_opened = trigger.entity_id == 'binary_sensor.dishwasher_door'
+           and trigger.from_state is not none
+           and trigger.to_state is not none
+           and trigger.from_state.state == 'off'
+           and trigger.to_state.state == 'on' %}
+        {% if notification %}
+          on
+        {% elif door_opened %}
+          off
+        {% else %}
+          {{ this.state if this is defined and this.state in ['on', 'off'] else 'off' }}
+        {% endif %}
+
+- sensor:
+    - name: Dishwasher Dashboard Status
+      unique_id: dishwasher_dashboard_status
+      availability: >
+        {{ states('sensor.dishwasher_current_status') not in ['unknown', 'unavailable'] }}
+      state: >
+        {% set status = states('sensor.dishwasher_current_status') %}
+        {% if status == 'Off' %}
+          Idle
+        {% elif status == 'off' %}
+          Idle
+        {% else %}
+          {{ status | replace('_', ' ') | title }}
+        {% endif %}
+      attributes:
+        cycle: >
+          {{ states('sensor.dishwasher_current_cycle')
+             | replace('_', ' ') | title
+             if states('sensor.dishwasher_current_cycle') not in ['unknown', 'unavailable']
+             else 'Unknown' }}
+        remaining_time: >
+          {{ states('sensor.dishwasher_remaining_time')
+             if states('sensor.dishwasher_remaining_time') not in ['unknown', 'unavailable']
+             else 'Unknown' }}
+        total_time: >
+          {{ states('sensor.dishwasher_total_time')
+             if states('sensor.dishwasher_total_time') not in ['unknown', 'unavailable']
+             else 'Unknown' }}
+        delayed_start: >
+          {{ states('sensor.dishwasher_delayed_start')
+             if states('sensor.dishwasher_delayed_start') not in ['unknown', 'unavailable']
+             else 'Unknown' }}
+      icon: mdi:dishwasher
+
 - binary_sensor:
     - name: Dyson Off Active
       unique_id: dyson_off_active

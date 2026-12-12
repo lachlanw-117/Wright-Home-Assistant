@@ -120,6 +120,22 @@ attention_washer_unavailable_lachlan_phone:
   name: Washing machine - Lachlan phone
 attention_washer_unavailable_nic_phone:
   name: Washing machine - Nic phone
+attention_dishwasher_unavailable_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_unavailable_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_unavailable_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_unavailable_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_unavailable_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_unavailable_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_unavailable_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_unavailable_nic_phone:
+  name: Dishwasher - Nic phone
 attention_kiosk_wifi_dashboard:
   name: Kiosk phone - HA dashboard
 attention_kiosk_wifi_tv:
@@ -152,6 +168,86 @@ attention_washing_finished_lachlan_phone:
   name: Washing machine - Lachlan phone
 attention_washing_finished_nic_phone:
   name: Washing machine - Nic phone
+attention_dishwasher_finished_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_finished_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_finished_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_finished_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_finished_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_finished_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_finished_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_finished_nic_phone:
+  name: Dishwasher - Nic phone
+attention_dishwasher_ready_to_unload_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_ready_to_unload_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_ready_to_unload_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_ready_to_unload_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_ready_to_unload_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_ready_to_unload_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_ready_to_unload_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_ready_to_unload_nic_phone:
+  name: Dishwasher - Nic phone
+attention_dishwasher_rinse_aid_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_rinse_aid_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_rinse_aid_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_rinse_aid_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_rinse_aid_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_rinse_aid_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_rinse_aid_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_rinse_aid_nic_phone:
+  name: Dishwasher - Nic phone
+attention_dishwasher_cleaning_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_cleaning_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_cleaning_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_cleaning_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_cleaning_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_cleaning_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_cleaning_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_cleaning_nic_phone:
+  name: Dishwasher - Nic phone
+attention_dishwasher_error_dashboard:
+  name: Dishwasher - HA dashboard
+attention_dishwasher_error_tv:
+  name: Dishwasher - TV screensaver
+attention_dishwasher_error_lachlan_home:
+  name: Dishwasher - Lachlan phone when home
+attention_dishwasher_error_lachlan_away:
+  name: Dishwasher - Lachlan phone when away
+attention_dishwasher_error_nic_home:
+  name: Dishwasher - Nic phone when home
+attention_dishwasher_error_nic_away:
+  name: Dishwasher - Nic phone when away
+attention_dishwasher_error_lachlan_phone:
+  name: Dishwasher - Lachlan phone
+attention_dishwasher_error_nic_phone:
+  name: Dishwasher - Nic phone
 attention_washer_cleaning_dashboard:
   name: Washing machine - HA dashboard
 attention_washer_cleaning_tv:

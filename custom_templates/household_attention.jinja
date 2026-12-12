@@ -12,6 +12,12 @@
       {% if value == 'unavailable' or value in source.get('disconnected_states', []) %}
         {% set ns.failed = true %}
       {% endif %}
+    {% elif source.adapter == 'binary' %}
+      {% if value in source.get('active_states', ['on']) %}
+        {% set ns.failed = true %}
+      {% elif value not in source.get('healthy_states', ['off']) %}
+        {% set ns.uncertain = true %}
+      {% endif %}
     {% elif source.adapter == 'updates' %}
       {% if value == 'on' %}
         {% set latest_version = state_attr(entity, 'latest_version') %}
@@ -39,8 +45,9 @@
   {% set quality = 'unknown' if ns.uncertain else 'valid' %}
   {% if source.adapter == 'event' %}
     {% set value = states(source.entities[0]) %}
+    {% set event_types = source.get('event_types', [source.get('event_type')]) %}
     {% set identity = value if as_timestamp(value, 0) > 0
-       and state_attr(source.entities[0], 'event_type') == source.event_type else '' %}
+       and state_attr(source.entities[0], 'event_type') in event_types else '' %}
     {# Event state is the occurrence timestamp, not a duration or health signal. #}
     {% set observation = 'bad' if identity else 'unknown' %}
     {% set quality = 'valid' if identity else 'unknown' %}
