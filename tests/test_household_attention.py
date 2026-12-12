@@ -488,6 +488,25 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(observation['observation'], 'bad')
         self.assertEqual(observation['details'][0]['latest_version'], '3')
 
+    def test_skipped_only_pending_update_hides_despite_unknown_other_components(self):
+        source = BY_KEY['upgrades_available']
+        update = source['entities'][0]
+        values = {entity: 'unknown' for entity in source['entities']}
+        values[update] = 'off'
+        attrs = {update: {'friendly_name': 'Core', 'installed_version': '1',
+                          'latest_version': '2', 'skipped_version': '2'}}
+        previous = functions({entity: 'off' for entity in source['entities']}
+                            | {update: 'on'}).reconcile([source], {}, AT)[source['key']]
+
+        observation = functions(values, attrs).observe(source, previous, AT + 60)
+        record = functions(values, attrs).advance(source, previous, observation, AT + 60)
+
+        self.assertEqual(observation['observation'], 'good')
+        self.assertEqual(observation['quality'], 'unknown')
+        self.assertEqual(observation['details'], [])
+        self.assertFalse(record['active'])
+        self.assertEqual(record['quality'], 'unknown')
+
 
 class RoutingTests(unittest.TestCase):
     def test_recipient_switch_is_independent_of_presence_and_dormant_helpers(self):

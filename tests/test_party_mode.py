@@ -50,6 +50,15 @@ class PartyModeTests(unittest.TestCase):
             'script.all_lights_off',
         )
 
+    def test_dashboard_orders_whole_house_controls(self):
+        names = [card.get('name') for card in self.cards]
+        self.assertLess(names.index('All Lights'), names.index("Dad's Desk"))
+        self.assertLess(names.index("Dad's Desk"), names.index('Party Mode'))
+        self.assertLess(names.index('Party Mode'), names.index('Stop Party'))
+        for name in ["Dad's Desk", 'Party Mode', 'Stop Party']:
+            card = self.cards[names.index(name)]
+            self.assertEqual(card['grid_options']['columns'], 6)
+
     def test_dashboard_exposes_christmas_tree_plug(self):
         tree_card = next(
             card for card in self.cards

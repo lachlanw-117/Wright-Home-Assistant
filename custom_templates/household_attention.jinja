@@ -33,7 +33,9 @@
     {% endif %}
   {% endfor %}
   {% set identity = '' %}
-  {% set observation = 'bad' if ns.failed else ('unknown' if ns.uncertain else 'good') %}
+  {% set observation = 'bad' if ns.failed else
+     ('unknown' if ns.uncertain and
+       (source.adapter != 'updates' or ns.details | count > 0) else 'good') %}
   {% set quality = 'unknown' if ns.uncertain else 'valid' %}
   {% if source.adapter == 'event' %}
     {% set value = states(source.entities[0]) %}
