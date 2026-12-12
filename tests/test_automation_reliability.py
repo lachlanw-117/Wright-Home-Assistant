@@ -54,8 +54,10 @@ def charging(battery, plug, age=0, unavailable_age=0, missing=False):
     def condition(c):
         if c['condition'] == 'template':
             return bool(render(env, c['value_template'], variables))
-        if c['condition'] == 'state':
-            return plug == c['state']
+        if c['condition'] == 'light.is_off':
+            return plug == 'off'
+        if c['condition'] == 'light.is_on':
+            return plug == 'on'
         if c['condition'] == 'numeric_state':
             return number(battery) and ('below' not in c or float(battery) < c['below']) and ('above' not in c or float(battery) > c['above'])
         raise AssertionError(c)
@@ -71,20 +73,30 @@ def charging(battery, plug, age=0, unavailable_age=0, missing=False):
     return None
 
 class ReliabilityTests(unittest.TestCase):
+    def test_kiosk_charging_uses_usb_c_light(self):
+        auto = BY_ID['1789173535286']
+        self.assertIn(
+            'light.living_room_usb_plug_c',
+            auto['triggers'][0]['entity_id'],
+        )
+        targets = str(auto['actions'][1])
+        self.assertIn('light.living_room_usb_plug_c', targets)
+        self.assertNotIn('switch.living_room_kiosk_phone_charger', targets)
+
     def test_hysteresis_and_stale_feedback(self):
         cases = [
-            ('40','off',0,0,False,'switch.turn_on'),
+            ('40','off',0,0,False,'light.turn_on'),
             ('41','off',0,0,False,None), ('79','on',0,0,False,None),
-            ('80','on',0,0,False,'switch.turn_off'),
-            ('80','off',3600,0,False,'switch.turn_on'),
+            ('80','on',0,0,False,'light.turn_off'),
+            ('80','off',3600,0,False,'light.turn_on'),
             ('80','on',3600,0,False,None), # no stale on/off oscillation
-            ('50','off',3600,0,False,'switch.turn_on'),
+            ('50','off',3600,0,False,'light.turn_on'),
             ('unknown','off',0,599,False,None),
-            ('unknown','off',0,600,False,'switch.turn_on'),
+            ('unknown','off',0,600,False,'light.turn_on'),
             ('unavailable','on',0,600,False,None),
-            ('unknown','off',0,0,True,'switch.turn_on'),
+            ('unknown','off',0,0,True,'light.turn_on'),
             ('80','unavailable',3600,0,False,None),
-            ('80','on',3599,0,False,'switch.turn_off'),
+            ('80','on',3599,0,False,'light.turn_off'),
         ]
         for args in cases:
             with self.subTest(args=args):
@@ -110,7 +122,24 @@ class ReliabilityTests(unittest.TestCase):
         previous = yaml.safe_load(subprocess.check_output(['git','show',f'{baseline}:automations.yaml'],cwd=ROOT,encoding='utf8'))
         old = {str(a['id']):a for a in previous}
         self.assertEqual(set(old),set(BY_ID))
-        for key in old.keys()-{'1789173535286','1792576854357'}:
+        # Washing's phone-only cutover is checked separately below; preserve the
+        # exact original trigger and independent lighting action.
+        washer_key = '1776926001082'
+        self.assertEqual(old[washer_key]['triggers'], BY_ID[washer_key]['triggers'])
+        self.assertEqual(old[washer_key]['conditions'], BY_ID[washer_key]['conditions'])
+        self.assertEqual(old[washer_key]['actions'][:2], BY_ID[washer_key]['actions'][0]['then'])
+        self.assertEqual(old[washer_key]['actions'][2:], BY_ID[washer_key]['actions'][1:])
+        cleaning_key = '1792576854357'
+        self.assertEqual(old[cleaning_key]['triggers'], BY_ID[cleaning_key]['triggers'])
+        self.assertEqual(old[cleaning_key]['conditions'], BY_ID[cleaning_key]['conditions'])
+        self.assertEqual(old[cleaning_key]['actions'], BY_ID[cleaning_key]['actions'][0]['then'])
+        for key in [washer_key, cleaning_key]:
+            condition_text = BY_ID[key]['actions'][0]['if'][0]['value_template']
+            for enabled in [True, False]:
+                env = NativeEnvironment()
+                env.globals['is_state'] = lambda entity, state: enabled
+                self.assertEqual(env.from_string(condition_text).render(), not enabled)
+        for key in old.keys()-{'1789173535286','1792576854357',washer_key}:
             self.assertEqual(old[key],BY_ID[key])
 
 if __name__ == '__main__':
