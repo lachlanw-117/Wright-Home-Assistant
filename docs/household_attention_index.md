@@ -9,16 +9,19 @@ Home Assistant restores the preferences people change day to day.
 - [User guide](household_attention_user_guide.md): everyday controls, timing and pauses.
 - [Coverage catalogue](household_attention_coverage.md): all 24 source rules and exact physical mappings.
 - [Implementation](household_attention.md): lifecycle, interfaces, tradeoffs and limitations.
-- [Conditional-routing trial](household_attention_presence_trial.md): installed `5fe488c` receipt, preserving migration and acceptance gates.
+- [Conditional-routing trial](household_attention_presence_trial.md): installed `5fe488c` receipt plus the `b0dcb8c` wording trial.
 - [Grouped-device trial](household_attention_grouped_trial.md): historical `e2f0bbc` receipt and remaining physical acceptance.
 - [Open PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11): review remains open through the trial.
 
 ## Current status
 
-The Pi is trialling `5fe488ccbf67b7d41d2f92a11be6192fe93fcad9`: 24 sources,
-six switches per card and opt-in home/away routing. Blind availability is removed.
-Hashes, HA validation, one approved restart and preservation of all 48 phone
-choices passed. Background presence and conditional delivery await acceptance.
+The Pi is trialling `b0dcb8cdfb3fb0e05e01cee7143d73456dcd5f89`, a two-file
+wording-only delta over `5fe488c`, with 24 sources, six switches per card and
+opt-in home/away routing. Blind availability is removed. Hashes, HA validation
+and the one approved wording-trial restart passed. The earlier migration and all
+48 phone choices remain in force; no migration or preference reset was run.
+Background presence, visual acceptance and the companion TV update message
+await acceptance.
 The [diagnostic monitoring plan](household_attention_diagnostics_plan.md) is a
 separate draft; no diagnostic adapters are installed. The new
 layout and physical grouping still need acceptance. Kiosk Connection Type was

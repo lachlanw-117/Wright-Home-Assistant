@@ -14,11 +14,15 @@
       {% endif %}
     {% elif source.adapter == 'updates' %}
       {% if value == 'on' %}
-        {% set ns.failed = true %}
-        {% set ns.details = ns.details + [dict(entity_id=entity,
-          component=state_attr(entity, 'friendly_name') or entity,
-          installed_version=state_attr(entity, 'installed_version'),
-          latest_version=state_attr(entity, 'latest_version'))] %}
+        {% set latest_version = state_attr(entity, 'latest_version') %}
+        {% set skipped_version = state_attr(entity, 'skipped_version') %}
+        {% if not skipped_version or skipped_version != latest_version %}
+          {% set ns.failed = true %}
+          {% set ns.details = ns.details + [dict(entity_id=entity,
+            component=state_attr(entity, 'friendly_name') or entity,
+            installed_version=state_attr(entity, 'installed_version'),
+            latest_version=latest_version)] %}
+        {% endif %}
       {% elif value != 'off' %}
         {% set ns.uncertain = true %}
         {# Preserve last confirmed pending component until explicitly off. #}

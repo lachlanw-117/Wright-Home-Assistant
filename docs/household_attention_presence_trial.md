@@ -1,9 +1,42 @@
 # Conditional phone delivery and blind removal
 
-Status: runtime `5fe488ccbf67b7d41d2f92a11be6192fe93fcad9` is installed for
-trial. The user approved push and installation and confirmed the existing Pi
-backup ready. PR #11 remains open; merge is not approved. The previous `e2f0bbc`
-receipt is preserved in [the grouped-device trial](household_attention_grouped_trial.md).
+Status: runtime `b0dcb8cdfb3fb0e05e01cee7143d73456dcd5f89` is installed for the
+wording trial. It changes only the source wording and dashboard presentation
+over installed `5fe488c`. The user approved this exact-commit installation and
+one Core restart. PR #11 remains open; merge is not approved. The previous
+`e2f0bbc` receipt is preserved in
+[the grouped-device trial](household_attention_grouped_trial.md).
+
+## Wording-trial receipt — 12 December 2026 AEDT
+
+- The two live target files exactly matched the recorded `5fe488c` hashes:
+  `attention/sources.yaml` and `dashboards/household_attention.yaml`. The
+  candidate differed from that baseline only in those files.
+- The approved backup named `Before household attention wording trial 2026-12-12`
+  was present on the Pi as a 332.59 MB protected local backup. Restore was not
+  attempted or tested.
+- Fresh rollback copies and baseline hashes were saved in
+  `/share/household-attention-trials/20261212T0315-b0dcb8c/rollback/`.
+  The two reviewed payload files were transferred and verified separately;
+  the archive was not extracted wholesale on the Pi.
+- Both installed file hashes matched the exact `b0dcb8c` payload and
+  `ha core check` passed at 03:18:01 UTC. The presence migration was not rerun,
+  starting preferences were not applied and no preference reset occurred.
+- The one approved Core restart completed on HA 2026.12.2. The two installed
+  hashes still matched. HA was ready with 24 store records, 196 active boolean
+  definitions and 24 row pauses. The pause continuity digest was unchanged.
+- The live store and `sensor.household_attention_tv` were ready. The TV sensor
+  reported schema version 1 and two current items. No outage, test notification
+  or device action was forced.
+- The protected backup could not be opened for a read-only state comparison
+  without its decryption credential, so exact pre/post preference and occurrence
+  value equality is not claimed. Full restored-state digests changed during
+  normal startup reconciliation; record counts, expected pause state and the
+  absence of any intentional preference reset are recorded.
+- The Bravia host has a separate uncommitted change for current-update counting.
+  Its deployment and restart are outside this HA approval. The HA feed is
+  healthy, but the exact TV update wording is not accepted until Bravia's change
+  has separate approval, deployment and observation.
 
 ## Installation receipt — 14 November 2026 AEDT
 

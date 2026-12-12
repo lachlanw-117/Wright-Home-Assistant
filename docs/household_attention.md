@@ -1,7 +1,8 @@
 # Household attention — as built and trial status
 
-The current installed trial `5fe488c` removes blind availability (24 sources) and
-restores six switches per card with opt-in, 15-minute-fresh home/away routing.
+The current installed trial `b0dcb8c` changes everyday wording over the
+`5fe488c` baseline, which removes blind availability (24 sources) and restores
+six switches per card with opt-in, 15-minute-fresh home/away routing.
 See the [conditional-routing receipt](household_attention_presence_trial.md) for
 the successful preserving migration, boot guard and remaining acceptance gates.
 The details below preserve the historical implementation baseline.

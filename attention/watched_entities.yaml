@@ -21,6 +21,7 @@
 - light.living_room_tradfri
 - light.living_room_tv_light_1
 - light.living_room_tv_light_2
+- light.living_room_usb_plug_c
 - light.mirror
 - light.pantry
 - light.shower
@@ -38,7 +39,6 @@
 - switch.internet_plug
 - switch.kids_room_kids_tv_plug
 - switch.kitchen_fridge_power_plug
-- switch.living_room_kiosk_phone_charger
 - switch.split_system_finger_bot
 - update.apexcharts_card_update
 - update.bathroom_red_button_firmware
@@ -71,6 +71,7 @@
 - update.living_room_tradfri_firmware
 - update.living_room_tv_light_1_firmware
 - update.living_room_tv_light_2_firmware
+- update.living_room_usb_plug_firmware
 - update.matter_server_update
 - update.middle_window_firmware
 - update.openthread_border_router_update

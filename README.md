@@ -68,11 +68,14 @@ TV and phone delivery. Cards use device names; the explanation sits underneath.
 Physical bulb sets are monitored together without letting an available group
 entity hide a failed member. Unknown observations remain visible as coverage gaps.
 
-The Pi is trialling runtime `5fe488c`: 24 sources and six destination switches,
-including home/away per person. Blind availability is removed. HA validation,
-one approved restart, hashes and migration of all 48 recipient choices passed.
+The Pi is trialling runtime `b0dcb8c`, a wording-only delta over `5fe488c`, with
+24 sources and six destination switches including home/away per person. The
+approved two-file install and one Core restart passed HA validation and hashes.
+The earlier migration of all 48 recipient choices remains in force; it was not
+re-run and preferences were not reset.
 Conditional delivery is opt-in, with a 15-minute freshness limit; background
-phone reporting and physical/visual acceptance remain open. See the
+phone reporting, visual acceptance and the companion TV update behaviour remain
+open. See the
 [conditional-routing trial](docs/household_attention_presence_trial.md).
 Lachlan confirmed a real phone push test and reported the companion TV working.
 [PR #11](https://github.com/lachlanw-117/Wright-Home-Assistant/pull/11) stays open.

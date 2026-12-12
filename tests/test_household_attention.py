@@ -472,6 +472,22 @@ class LifecycleTests(unittest.TestCase):
         observation = functions(values).observe(source, record, AT + 120)
         self.assertFalse(f.advance(source, record, observation, AT + 120)['active'])
 
+    def test_skipped_update_resolves_until_a_new_version_appears(self):
+        source = BY_KEY['upgrades_available']
+        update = source['entities'][0]
+        values = {entity: 'off' for entity in source['entities']}
+        values[update] = 'on'
+        attrs = {update: {'friendly_name': 'Core', 'installed_version': '1',
+                          'latest_version': '2', 'skipped_version': '2'}}
+        observation = functions(values, attrs).observe(source, {}, AT)
+        self.assertEqual(observation['observation'], 'good')
+        self.assertEqual(observation['details'], [])
+
+        attrs[update]['latest_version'] = '3'
+        observation = functions(values, attrs).observe(source, {}, AT + 1)
+        self.assertEqual(observation['observation'], 'bad')
+        self.assertEqual(observation['details'][0]['latest_version'], '3')
+
 
 class RoutingTests(unittest.TestCase):
     def test_recipient_switch_is_independent_of_presence_and_dormant_helpers(self):
@@ -737,7 +753,7 @@ class ConfigurationTests(unittest.TestCase):
             'black_fan': ['fan.living_room_black_fan'],
             'kids_tv_plug': ['switch.kids_room_kids_tv_plug'],
             'internet_plug': ['switch.internet_plug'],
-            'kiosk_charger': ['switch.living_room_kiosk_phone_charger'],
+            'kiosk_charger': ['light.living_room_usb_plug_c'],
             'air_conditioner_fingerbot': ['switch.split_system_finger_bot'],
         }
         self.assertEqual(len(SOURCES), 24)

@@ -179,6 +179,7 @@
     - update.bedroom_main_bedroom_button_firmware
     - update.kids_room_lucys_switch_firmware
     - update.living_room_kiosk_phone_charger_firmware
+    - update.living_room_usb_plug_firmware
     - update.living_room_tv_light_1_firmware
     - update.living_room_tv_light_2_firmware
     - update.kids_room_kids_bedroom_light_1_firmware
@@ -341,7 +342,7 @@
   - dashboard
   - tv
   entities:
-  - switch.living_room_kiosk_phone_charger
+  - light.living_room_usb_plug_c
   delivery_delay_seconds: 900
 - key: air_conditioner_fingerbot_unavailable
   display_name: Air-conditioner FingerBot

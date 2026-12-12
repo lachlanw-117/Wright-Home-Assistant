@@ -172,6 +172,20 @@ views:
               columns: 6
               rows: 1
 
+          - type: tile
+            entity: switch.living_room_kiosk_phone_charger
+            name: Christmas Tree
+            icon: mdi:pine-tree
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: 1
+
           # -------------------------------------------------
           # Living Room Blinds
           # Inline direct controls
@@ -412,6 +426,23 @@ views:
             icon_tap_action:
               action: more-info
               entity: light.light_master_switch
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: 1
+
+          - type: tile
+            entity: binary_sensor.party_mode_active
+            name: Stop Party
+            icon: mdi:stop-circle-outline
+            color: red
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: script.all_lights_off
+            icon_tap_action:
+              action: none
             hold_action:
               action: none
             grid_options:
