@@ -1,0 +1,307 @@
+{
+  "appIconShortcutConfigurations": [],
+  "carPlayConfigurations": [],
+  "complicationConfigurations": [],
+  "customWidgets": [
+    {
+      "id": "F6D96E25-EDBB-4872-B36E-A13366529A6B",
+      "items": [
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "light.living_room_living_room_lights",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "light.living_room_dining_table_light",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "light.living_room_tv_light",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "light.living_room_basketball_hoop_light",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "cover.living_room_living_room_blinds",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "switch.bedroom_dads_desk_plug",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_1",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_2",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_3",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_4",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_5",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "scene.fan_speed_6",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "switch.black_fan_swing",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "turnOff": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "fan.living_room_black_fan",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "turnOff": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "script.dyson_off",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "script.dyson_heat_25",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "script.dyson_fan_high",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        },
+        {
+          "action": {
+            "default": {}
+          },
+          "customization": {
+            "iconColorIsCustomized": false,
+            "iconIsCustomized": false,
+            "requiresConfirmation": false
+          },
+          "id": "script.dyson_quiet_fan",
+          "serverId": "b1c98d08007f4890b26f941c9cf15c02",
+          "tapAction": {
+            "default": {}
+          },
+          "type": "entity"
+        }
+      ],
+      "itemsStates": {},
+      "name": "Home"
+    }
+  ],
+  "exportedAt": "2026-12-15T09:55:00Z",
+  "exportedPart": "customWidgets",
+  "legacyComplications": [],
+  "schemaVersion": 1,
+  "watchConfigurations": []
+}
